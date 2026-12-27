@@ -1,6 +1,6 @@
 {
-  "latestVersion": "1.0.9",
-  "versionCode": 9,
-  "releaseNotes": "- Memperbaiki paparan teks dan mesej agar lebih kemas dan mudah dibaca.\n- Mengemas kini format panduan pengguna untuk pengalaman yang lebih lancar.",
-  "downloadUrl": "https://github.com/MuzRC/MirrorMY/releases/download/v1.0.9/MirrorMY-v1.0.9-signed.apk"
+  "latestVersion": "1.0.11",
+  "versionCode": 11,
+  "releaseNotes": "- Paparan ikon baharu yang lebih jelas dan menarik pada menu kawalan\n- Tambahan pilihan bahasa kedua pada label menu kawalan untuk pengalaman penggunaan yang lebih mudah",
+  "downloadUrl": "https://github.com/MuzRC/MirrorMY/releases/download/v1.0.11/MirrorMY-v1.0.11-signed.apk"
 }
