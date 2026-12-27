@@ -20,18 +20,18 @@ public class IpActivity extends Activity {
 
   @Override
   public void onCreate(Bundle savedInstanceState) {
+    AppData.ensureInit(this);
+    ViewTools.applyTheme(this);
+    ViewTools.setLocale(this);
     super.onCreate(savedInstanceState);
     ViewTools.setStatusAndNavBar(this);
-    ViewTools.setLocale(this);
     activityIpBinding = ActivityIpBinding.inflate(this.getLayoutInflater());
     setContentView(activityIpBinding.getRoot());
     setButtonListener();
-    // 绘制UI
     drawUi();
   }
 
   private void drawUi() {
-    // 添加IP
     Pair<ArrayList<String>, ArrayList<String>> listPair = PublicTools.getLocalIp();
     for (String i : listPair.first) {
       ItemTextBinding text = ViewTools.createTextCard(this, i, () -> {
@@ -49,9 +49,7 @@ public class IpActivity extends Activity {
     }
   }
 
-  // 设置返回按钮监听
   private void setButtonListener() {
     activityIpBinding.backButton.setOnClickListener(v -> finish());
   }
-
 }

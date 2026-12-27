@@ -22,9 +22,11 @@ public class AdbKeyActivity extends Activity {
 
   @Override
   protected void onCreate(Bundle savedInstanceState) {
+    AppData.ensureInit(this);
+    ViewTools.applyTheme(this);
+    ViewTools.setLocale(this);
     super.onCreate(savedInstanceState);
     ViewTools.setStatusAndNavBar(this);
-    ViewTools.setLocale(this);
     activityAdbKeyBinding = ActivityAdbKeyBinding.inflate(this.getLayoutInflater());
     setContentView(activityAdbKeyBinding.getRoot());
     adbKeyFile = PublicTools.getAdbKeyFile(this);
@@ -33,7 +35,6 @@ public class AdbKeyActivity extends Activity {
     activityAdbKeyBinding.ok.setOnClickListener(v -> writeKey());
   }
 
-  // 读取旧的密钥公钥文件
   private void readKey() {
     try {
       byte[] publicKeyBytes = new byte[(int) adbKeyFile.first.length()];
@@ -51,7 +52,6 @@ public class AdbKeyActivity extends Activity {
     }
   }
 
-  // 写入新的密钥公钥文件
   private void writeKey() {
     try {
       try (FileWriter publicKeyWriter = new FileWriter(adbKeyFile.first)) {

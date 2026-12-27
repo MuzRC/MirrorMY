@@ -17,7 +17,7 @@ public class SetActivity extends Activity {
 
   @Override
   public void onCreate(Bundle savedInstanceState) {
-    AppData.init(this);
+    AppData.ensureInit(this);
     ViewTools.applyTheme(this);
     ViewTools.setLocale(this);
     super.onCreate(savedInstanceState);

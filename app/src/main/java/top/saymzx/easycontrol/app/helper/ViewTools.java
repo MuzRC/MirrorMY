@@ -48,7 +48,8 @@ public class ViewTools {
   }
 
   public static void applyTheme(Activity context) {
-    if (AppData.setting == null) AppData.init(context);
+    AppData.ensureInit(context);
+    if (AppData.setting == null) return;
     context.setTheme(getThemeResId(AppData.setting.getTheme()));
   }
 
@@ -80,7 +81,8 @@ public class ViewTools {
   }
 
   public static void setLocale(Activity context) {
-    if (AppData.setting == null) AppData.init(context);
+    AppData.ensureInit(context);
+    if (AppData.setting == null) return;
     Resources resources = context.getResources();
     Configuration config = resources.getConfiguration();
     String locale = AppData.setting.getLocale();
@@ -103,13 +105,15 @@ public class ViewTools {
     context.getWindow().addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
     context.getWindow().setStatusBarColor(bgColor);
 
-    int vis = context.getWindow().getDecorView().getSystemUiVisibility();
-    if (isLight) {
-      vis |= View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
-    } else {
-      vis &= ~View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+      int vis = context.getWindow().getDecorView().getSystemUiVisibility();
+      if (isLight) {
+        vis |= View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
+      } else {
+        vis &= ~View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
+      }
+      context.getWindow().getDecorView().setSystemUiVisibility(vis);
     }
-    context.getWindow().getDecorView().setSystemUiVisibility(vis);
 
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
       WindowManager.LayoutParams lp = context.getWindow().getAttributes();

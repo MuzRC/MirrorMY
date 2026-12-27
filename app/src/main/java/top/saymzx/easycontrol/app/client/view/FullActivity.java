@@ -36,7 +36,7 @@ public class FullActivity extends Activity implements SensorEventListener {
 
   @Override
   protected void onCreate(Bundle savedInstanceState) {
-    AppData.init(this);
+    AppData.ensureInit(this);
     ViewTools.applyTheme(this);
     ViewTools.setLocale(this);
     super.onCreate(savedInstanceState);

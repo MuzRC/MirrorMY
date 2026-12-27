@@ -15,7 +15,6 @@ import java.net.URL;
 
 import top.saymzx.easycontrol.app.BuildConfig;
 import top.saymzx.easycontrol.app.R;
-import top.saymzx.easycontrol.app.entity.AppData;
 
 public class UpdateHelper {
   private static final String VERSION_JSON_URL = "https://raw.githubusercontent.com/MuzRC/MirrorMY/main/version.json";
@@ -42,16 +41,16 @@ public class UpdateHelper {
         br.close();
 
         JSONObject json = new JSONObject(sb.toString());
-        String latestVersion = json.optString("versionName", BuildConfig.VERSION_NAME);
+        String latestVersion = json.optString("latestVersion", json.optString("versionName", BuildConfig.VERSION_NAME));
         int latestCode = json.optInt("versionCode", BuildConfig.VERSION_CODE);
-        String apkUrl = json.optString("apkUrl", json.optString("url", ""));
+        String apkUrl = json.optString("downloadUrl", json.optString("apkUrl", json.optString("url", "")));
         String notes = json.optString("releaseNotes", "");
 
-        AppData.uiHandler.post(() -> {
+        activity.runOnUiThread(() -> {
           if (activity.isFinishing()) return;
           if (latestCode > BuildConfig.VERSION_CODE && !apkUrl.isEmpty()) {
             new AlertDialog.Builder(activity)
-              .setTitle(activity.getString(R.string.update_available) + " " + latestVersion)
+              .setTitle(activity.getString(R.string.update_available) + " v" + latestVersion)
               .setMessage(notes.isEmpty() ? activity.getString(R.string.update_confirm_msg) : notes)
               .setPositiveButton(R.string.update_download_now, (d, w) -> startDownload(activity, apkUrl, latestVersion))
               .setNegativeButton(android.R.string.cancel, null)
@@ -61,7 +60,7 @@ public class UpdateHelper {
           }
         });
       } catch (Exception e) {
-        AppData.uiHandler.post(() -> {
+        activity.runOnUiThread(() -> {
           if (!activity.isFinishing()) {
             Toast.makeText(activity, activity.getString(R.string.update_check_failed), Toast.LENGTH_SHORT).show();
           }
