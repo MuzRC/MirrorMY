@@ -10,6 +10,7 @@ JDK / Gradle  : Java 17 / Gradle 8.2 / AGP 8.2.2
 SDK           : compileSdk 34 | targetSdk 34 | minSdk 21
 Bahasa UI     : Dwi Bahasa (Bahasa Melayu Lalai & English — DISIAPKAN PADA FASA 1)
 Tema UI       : 4 Pilihan Tema Dalam App (Cyber Sapphire Lalai, Hitam-Emas, AMOLED Pekat, Cerah — DISIAPKAN PADA FASA 1)
+In-App Updater: Foreground Service + WakeLock/WifiLock + Auto-Install Anti-Freeze (DISIAPKAN PADA FASA 2)
 
 ------------------------------------------------------------
 0. PERATURAN TERAS SESI (DILARANG DIPADAM)
@@ -31,45 +32,37 @@ Tema UI       : 4 Pilihan Tema Dalam App (Cyber Sapphire Lalai, Hitam-Emas, AMOL
 - AUDIT KESELAMATAN PENUH: Disahkan 100% bersih daripada backdoor/spyware.
 - TRIM & PEMBERSIHAN STRUKTUR REPO: Struktur projek diratakan ke root ~/MirrorMY; modul :cloud, ActiveActivity, main_background.webp, dan ikon pendua dibuang.
 - SETUP HANDOFF & CI/CD: handoff.txt dan .github/workflows/build-apk.yml disediakan.
-- FASA 1 (DIJANA DALAM MirrorMY_Fasa1_Branding_Theme_Locale.zip):
+- FASA 1 (MirrorMY_Fasa1_Branding_Theme_Locale.zip):
   * Buang ':cloud' dari settings.gradle dan tukar rootProject.name kepada MirrorMY.
   * Kemas kini app/build.gradle (applicationId com.muzrc.mirrormy & buang ic_launcher_dev).
-  * Buang deklarasi ActiveActivity dari AndroidManifest.xml, panggilan checkActive() dari MainActivity.java, dan pautan Gitee/Active dari SetActivity.java.
-  * Aktifkan mod 100% offline (Setting.getIsActive() sentiasa true).
-  * Implementasi Dwi Bahasa: Bahasa Melayu lalai (values/strings.xml) & English (values-en/strings.xml) + suis tukar bahasa dalam SetActivity.java & ViewTools.setLocale().
-  * Implementasi 4 pilihan tema dalam app (Cyber Sapphire lalai, Hitam-Emas, AMOLED Pekat, Cerah) melalui values/attrs.xml, values/themes.xml, ViewTools.applyTheme(), pemilih tema dalam SetActivity.java, ContextThemeWrapper pada MiniView.java & SmallView.java, tint dinamik FullActivity.java, warna stabil DeviceListAdapter.java, serta kemas kini semua 19 fail layout XML kepada ?attr/mm*.
+  * Buang deklarasi ActiveActivity, mod 100% offline (Setting.getIsActive() sentiasa true).
+  * Dwi Bahasa (Bahasa Melayu lalai & English) + 4 pilihan tema dalam app (Cyber Sapphire, Hitam-Emas, AMOLED Pekat, Cerah).
+- FASA 2 (DIJANA DALAM MirrorMY_Fasa2_InAppUpdater.zip):
+  * Membina UpdateService (Foreground Service dataSync dengan PARTIAL_WAKE_LOCK & WifiLock untuk muat turun berterusan walaupun skrin dimatikan).
+  * Membina UpdateFileProvider (ContentProvider tulen tanpa pustaka luar) untuk perkongsian APK selamat kepada pemasang sistem.
+  * Membina UpdateHelper untuk menyemak version.json rasmi dari GitHub MuzRC/MirrorMY.
+  * Bendera anti-gandaan (isDownloading & isInstalling) serta FLAG_ACTIVITY_NEW_TASK | CLEAR_TOP | SINGLE_TOP bagi mengelakkan aplikasi membeku (install freeze).
+  * Menambah butang "Semak Kemas Kini" dalam SetActivity.java dan kebenaran berkaitan dalam AndroidManifest.xml.
 
 [SEDANG DILAKSANAKAN]
-- Ekstrak MirrorMY_Fasa1_Branding_Theme_Locale.zip ke root ~/MirrorMY dan push dengan [skip ci] sehingga semua fasa siap.
+- Ekstrak MirrorMY_Fasa2_InAppUpdater.zip ke root ~/MirrorMY dan push ke GitHub (tanpa [skip ci] jika sudah sedia bina Release APK pertama).
 
 [DALAM PERANCANGAN]
-- FASA 2 (IN-APP UPDATER - PERATURAN 8):
-  * Bina butang kemas kini manual dalam SetActivity merujuk version.json rasmi MuzRC/MirrorMY.
-  * Foreground Service dengan PARTIAL_WAKE_LOCK & WifiLock untuk muat turun berterusan walaupun skrin dimatikan (screen off).
-  * Auto-pasang APK selepas muat turun selesai melalui FileProvider dengan bendera anti-gandaan bagi mengelakkan install freeze.
 - FASA 3 (UJIAN LAPANGAN & PELEPASAN):
-  * Push tanpa [skip ci] untuk bina Release APK pertama di GitHub Actions dan uji di peranti sebenar.
+  * Pantau binaan Release APK hijau pertama di GitHub Actions.
+  * Ujian kawalan skrin langsung (Wireless ADB & USB), tema, bahasa, dan in-app updater pada peranti sebenar.
 
 ------------------------------------------------------------
-2. REKOD PERUBAHAN STRUKTUR FAIL (FASA 1)
+2. REKOD PERUBAHAN STRUKTUR FAIL (FASA 2)
 ------------------------------------------------------------
 [DITAMBAH]
-- app/src/main/res/values/attrs.xml
-- app/src/main/res/values/themes.xml
+- app/src/main/java/top/saymzx/easycontrol/app/helper/UpdateFileProvider.java
+- app/src/main/java/top/saymzx/easycontrol/app/helper/UpdateService.java
+- app/src/main/java/top/saymzx/easycontrol/app/helper/UpdateHelper.java
 
 [DIUBAH]
-- settings.gradle
-- app/build.gradle
 - app/src/main/AndroidManifest.xml
-- app/src/main/java/top/saymzx/easycontrol/app/MainActivity.java
 - app/src/main/java/top/saymzx/easycontrol/app/SetActivity.java
-- app/src/main/java/top/saymzx/easycontrol/app/entity/Setting.java
-- app/src/main/java/top/saymzx/easycontrol/app/helper/ViewTools.java
-- app/src/main/java/top/saymzx/easycontrol/app/helper/DeviceListAdapter.java
-- app/src/main/java/top/saymzx/easycontrol/app/client/view/FullActivity.java
-- app/src/main/java/top/saymzx/easycontrol/app/client/view/MiniView.java
-- app/src/main/java/top/saymzx/easycontrol/app/client/view/SmallView.java
 - app/src/main/res/values/strings.xml
 - app/src/main/res/values-en/strings.xml
-- 19 fail XML dalam app/src/main/res/layout/ dan app/src/main/res/layout-land/
 - handoff.txt

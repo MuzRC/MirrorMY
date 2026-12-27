@@ -9,6 +9,7 @@ import android.widget.Toast;
 import top.saymzx.easycontrol.app.databinding.ActivitySetBinding;
 import top.saymzx.easycontrol.app.entity.AppData;
 import top.saymzx.easycontrol.app.helper.PublicTools;
+import top.saymzx.easycontrol.app.helper.UpdateHelper;
 import top.saymzx.easycontrol.app.helper.ViewTools;
 
 public class SetActivity extends Activity {
@@ -44,9 +45,10 @@ public class SetActivity extends Activity {
       recreate();
     }).getRoot());
 
+    activitySetBinding.setAbout.addView(ViewTools.createTextCard(this, getString(R.string.set_about_check_update), () -> UpdateHelper.checkForUpdate(this)).getRoot());
     activitySetBinding.setAbout.addView(ViewTools.createTextCard(this, getString(R.string.set_about_website), () -> PublicTools.startUrl(this, "https://github.com/MuzRC/MirrorMY")).getRoot());
     activitySetBinding.setAbout.addView(ViewTools.createTextCard(this, getString(R.string.set_about_privacy), null).getRoot());
-    activitySetBinding.setAbout.addView(ViewTools.createTextCard(this, getString(R.string.set_about_version) + BuildConfig.VERSION_NAME, () -> PublicTools.startUrl(this, "https://github.com/MuzRC/MirrorMY/releases/latest")).getRoot());
+    activitySetBinding.setAbout.addView(ViewTools.createTextCard(this, getString(R.string.set_about_version) + BuildConfig.VERSION_NAME, () -> UpdateHelper.checkForUpdate(this)).getRoot());
   }
 
   private String getCurrentThemeLabel() {

@@ -1,0 +1,87 @@
+package top.saymzx.easycontrol.app.helper;
+
+import android.app.Activity;
+import android.app.AlertDialog;
+import android.content.Intent;
+import android.os.Build;
+import android.widget.Toast;
+
+import org.json.JSONObject;
+
+import java.io.BufferedReader;
+import java.io.InputStreamReader;
+import java.net.HttpURLConnection;
+import java.net.URL;
+
+import top.saymzx.easycontrol.app.BuildConfig;
+import top.saymzx.easycontrol.app.R;
+import top.saymzx.easycontrol.app.entity.AppData;
+
+public class UpdateHelper {
+  private static final String VERSION_JSON_URL = "https://raw.githubusercontent.com/MuzRC/MirrorMY/main/version.json";
+
+  public static void checkForUpdate(Activity activity) {
+    if (UpdateService.isBusy()) {
+      Toast.makeText(activity, activity.getString(R.string.update_in_progress), Toast.LENGTH_SHORT).show();
+      return;
+    }
+    Toast.makeText(activity, activity.getString(R.string.update_checking), Toast.LENGTH_SHORT).show();
+    new Thread(() -> {
+      HttpURLConnection conn = null;
+      try {
+        URL url = new URL(VERSION_JSON_URL);
+        conn = (HttpURLConnection) url.openConnection();
+        conn.setConnectTimeout(10000);
+        conn.setReadTimeout(10000);
+        conn.connect();
+
+        BufferedReader br = new BufferedReader(new InputStreamReader(conn.getInputStream()));
+        StringBuilder sb = new StringBuilder();
+        String line;
+        while ((line = br.readLine()) != null) sb.append(line);
+        br.close();
+
+        JSONObject json = new JSONObject(sb.toString());
+        String latestVersion = json.optString("versionName", BuildConfig.VERSION_NAME);
+        int latestCode = json.optInt("versionCode", BuildConfig.VERSION_CODE);
+        String apkUrl = json.optString("apkUrl", json.optString("url", ""));
+        String notes = json.optString("releaseNotes", "");
+
+        AppData.uiHandler.post(() -> {
+          if (activity.isFinishing()) return;
+          if (latestCode > BuildConfig.VERSION_CODE && !apkUrl.isEmpty()) {
+            new AlertDialog.Builder(activity)
+              .setTitle(activity.getString(R.string.update_available) + " " + latestVersion)
+              .setMessage(notes.isEmpty() ? activity.getString(R.string.update_confirm_msg) : notes)
+              .setPositiveButton(R.string.update_download_now, (d, w) -> startDownload(activity, apkUrl, latestVersion))
+              .setNegativeButton(android.R.string.cancel, null)
+              .show();
+          } else {
+            Toast.makeText(activity, activity.getString(R.string.update_up_to_date), Toast.LENGTH_SHORT).show();
+          }
+        });
+      } catch (Exception e) {
+        AppData.uiHandler.post(() -> {
+          if (!activity.isFinishing()) {
+            Toast.makeText(activity, activity.getString(R.string.update_check_failed), Toast.LENGTH_SHORT).show();
+          }
+        });
+      } finally {
+        if (conn != null) conn.disconnect();
+      }
+    }).start();
+  }
+
+  private static void startDownload(Activity activity, String apkUrl, String version) {
+    Intent intent = new Intent(activity, UpdateService.class);
+    intent.setAction(UpdateService.ACTION_START_DOWNLOAD);
+    intent.putExtra(UpdateService.EXTRA_URL, apkUrl);
+    intent.putExtra(UpdateService.EXTRA_VERSION, version);
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+      activity.startForegroundService(intent);
+    } else {
+      activity.startService(intent);
+    }
+    Toast.makeText(activity, activity.getString(R.string.update_started_bg), Toast.LENGTH_SHORT).show();
+  }
+}

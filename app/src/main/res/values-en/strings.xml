@@ -121,4 +121,18 @@
   <string name="toast_connect_server">Failed to connect to device server</string>
   <string name="toast_stream_closed">Disconnected</string>
   <string name="toast_float_per">Floating window permission required</string>
+
+  <!-- In-App Updater -->
+  <string name="set_about_check_update">Check for Updates</string>
+  <string name="update_checking">Checking for updates...</string>
+  <string name="update_in_progress">Update download is already in progress.</string>
+  <string name="update_available">Update Available:</string>
+  <string name="update_confirm_msg">A new version is available. Download in the background and install automatically?</string>
+  <string name="update_download_now">Download &amp; Install</string>
+  <string name="update_up_to_date">App is already up to date.</string>
+  <string name="update_check_failed">Failed to check for updates. Check your internet connection.</string>
+  <string name="update_started_bg">Download started in background (continues even with screen off).</string>
+  <string name="update_downloading">Downloading update...</string>
+  <string name="update_ready_install">Update ready to install:</string>
+  <string name="update_failed">Update download failed.</string>
 </resources>

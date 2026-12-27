@@ -121,4 +121,18 @@
   <string name="toast_connect_server">Gagal menyambung ke pelayan peranti</string>
   <string name="toast_stream_closed">Sambungan terputus</string>
   <string name="toast_float_per">Kebenaran tetingkap terapung diperlukan</string>
+
+  <!-- Kemas Kini Aplikasi -->
+  <string name="set_about_check_update">Semak Kemas Kini</string>
+  <string name="update_checking">Menyemak kemas kini...</string>
+  <string name="update_in_progress">Muat turun kemas kini sedang berjalan.</string>
+  <string name="update_available">Kemas Kini Tersedia:</string>
+  <string name="update_confirm_msg">Versi baharu tersedia. Muat turun di latar belakang dan pasang secara automatik?</string>
+  <string name="update_download_now">Muat Turun &amp; Pasang</string>
+  <string name="update_up_to_date">Aplikasi sudah menggunakan versi terkini.</string>
+  <string name="update_check_failed">Gagal menyemak kemas kini. Periksa sambungan internet.</string>
+  <string name="update_started_bg">Muat turun bermula di latar belakang (berterusan walaupun skrin dimatikan).</string>
+  <string name="update_downloading">Memuat turun kemas kini...</string>
+  <string name="update_ready_install">Kemas kini sedia dipasang:</string>
+  <string name="update_failed">Muat turun kemas kini gagal.</string>
 </resources>
