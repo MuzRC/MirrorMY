@@ -142,4 +142,15 @@
   <string name="update_install_perm_title">Kebenaran Pemasangan Diperlukan</string>
   <string name="update_install_perm_msg">Sila benarkan MirrorMY memasang aplikasi tidak diketahui supaya kemas kini dapat dipasang secara automatik selepas muat turun selesai.</string>
   <string name="update_download_anyway">Muat Turun Dahulu</string>
+
+  <!-- Label Menu Kawalan (Fasa 4) -->
+  <string name="menu_single_app">1 App</string>
+  <string name="menu_mini">Mini</string>
+  <string name="menu_float">Terapung</string>
+  <string name="menu_full">Penuh</string>
+  <string name="menu_close">Tutup</string>
+  <string name="menu_rotate">Putar</string>
+  <string name="menu_nav_bar">Bar Nav</string>
+  <string name="menu_power">Kuasa</string>
+  <string name="menu_light">Lampu</string>
 </resources>

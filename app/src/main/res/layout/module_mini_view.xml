@@ -28,7 +28,7 @@
         android:paddingTop="10dp"
         android:paddingEnd="10dp"
         android:paddingBottom="5dp"
-        android:src="@drawable/window_restore"
+        android:src="@drawable/ic_mm_float_window"
         android:tint="?attr/mmOnCardBackground" />
 
       <FrameLayout
@@ -53,7 +53,7 @@
         android:paddingTop="5dp"
         android:paddingEnd="10dp"
         android:paddingBottom="10dp"
-        android:src="@drawable/expand"
+        android:src="@drawable/ic_mm_full_screen"
         android:tint="?attr/mmOnCardBackground" />
     </LinearLayout>
   </FrameLayout>

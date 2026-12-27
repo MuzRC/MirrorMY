@@ -96,98 +96,229 @@
     android:background="@drawable/background_cron"
     android:elevation="6dp"
     android:orientation="vertical"
-    android:padding="8dp">
+    android:padding="6dp">
 
     <LinearLayout
-      android:layout_width="140dp"
-      android:layout_height="35dp"
+      android:layout_width="wrap_content"
+      android:layout_height="wrap_content"
       android:orientation="horizontal">
 
-      <ImageView
+      <LinearLayout
         android:id="@+id/button_app"
-        android:layout_width="0dp"
-        android:layout_height="match_parent"
-        android:layout_weight="1"
+        android:layout_width="56dp"
+        android:layout_height="48dp"
         android:focusable="false"
-        android:padding="4dp"
-        android:src="@drawable/share"
-        android:tint="?attr/mmOnCardBackground" />
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="3dp">
 
-      <ImageView
+        <ImageView
+          android:layout_width="20dp"
+          android:layout_height="20dp"
+          android:src="@drawable/ic_mm_single_app"
+          android:tint="?attr/mmOnCardBackground" />
+
+        <TextView
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
+          android:layout_marginTop="2dp"
+          android:ellipsize="end"
+          android:maxLines="1"
+          android:text="@string/menu_single_app"
+          android:textColor="?attr/mmOnCardBackground"
+          android:textSize="9sp" />
+      </LinearLayout>
+
+      <LinearLayout
         android:id="@+id/button_mini"
-        android:layout_width="0dp"
-        android:layout_height="match_parent"
-        android:layout_weight="1"
+        android:layout_width="56dp"
+        android:layout_height="48dp"
         android:focusable="false"
-        android:padding="4dp"
-        android:src="@drawable/minus"
-        android:tint="?attr/mmOnCardBackground" />
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="3dp">
 
-      <ImageView
+        <ImageView
+          android:layout_width="20dp"
+          android:layout_height="20dp"
+          android:src="@drawable/ic_mm_mini_bar"
+          android:tint="?attr/mmOnCardBackground" />
+
+        <TextView
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
+          android:layout_marginTop="2dp"
+          android:ellipsize="end"
+          android:maxLines="1"
+          android:text="@string/menu_mini"
+          android:textColor="?attr/mmOnCardBackground"
+          android:textSize="9sp" />
+      </LinearLayout>
+
+      <LinearLayout
         android:id="@+id/button_full"
-        android:layout_width="0dp"
-        android:layout_height="match_parent"
-        android:layout_weight="1"
+        android:layout_width="56dp"
+        android:layout_height="48dp"
         android:focusable="false"
-        android:padding="4dp"
-        android:src="@drawable/expand"
-        android:tint="?attr/mmOnCardBackground" />
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="3dp">
 
-      <ImageView
+        <ImageView
+          android:layout_width="20dp"
+          android:layout_height="20dp"
+          android:src="@drawable/ic_mm_full_screen"
+          android:tint="?attr/mmOnCardBackground" />
+
+        <TextView
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
+          android:layout_marginTop="2dp"
+          android:ellipsize="end"
+          android:maxLines="1"
+          android:text="@string/menu_full"
+          android:textColor="?attr/mmOnCardBackground"
+          android:textSize="9sp" />
+      </LinearLayout>
+
+      <LinearLayout
         android:id="@+id/button_close"
-        android:layout_width="0dp"
-        android:layout_height="match_parent"
-        android:layout_weight="1"
+        android:layout_width="56dp"
+        android:layout_height="48dp"
         android:focusable="false"
-        android:padding="4dp"
-        android:src="@drawable/x"
-        android:tint="?attr/mmAlert" />
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="3dp">
+
+        <ImageView
+          android:layout_width="20dp"
+          android:layout_height="20dp"
+          android:src="@drawable/ic_mm_close"
+          android:tint="?attr/mmAlert" />
+
+        <TextView
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
+          android:layout_marginTop="2dp"
+          android:ellipsize="end"
+          android:maxLines="1"
+          android:text="@string/menu_close"
+          android:textColor="?attr/mmAlert"
+          android:textSize="9sp" />
+      </LinearLayout>
     </LinearLayout>
 
     <LinearLayout
-      android:layout_width="140dp"
-      android:layout_height="35dp"
+      android:layout_width="wrap_content"
+      android:layout_height="wrap_content"
+      android:layout_marginTop="2dp"
       android:orientation="horizontal">
 
-      <ImageView
+      <LinearLayout
         android:id="@+id/button_rotate"
-        android:layout_width="0dp"
-        android:layout_height="match_parent"
-        android:layout_weight="1"
+        android:layout_width="56dp"
+        android:layout_height="48dp"
         android:focusable="false"
-        android:padding="4dp"
-        android:src="@drawable/horizontal_rotate"
-        android:tint="?attr/mmOnCardBackground" />
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="3dp">
 
-      <ImageView
+        <ImageView
+          android:layout_width="20dp"
+          android:layout_height="20dp"
+          android:src="@drawable/ic_mm_rotate_device"
+          android:tint="?attr/mmOnCardBackground" />
+
+        <TextView
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
+          android:layout_marginTop="2dp"
+          android:ellipsize="end"
+          android:maxLines="1"
+          android:text="@string/menu_rotate"
+          android:textColor="?attr/mmOnCardBackground"
+          android:textSize="9sp" />
+      </LinearLayout>
+
+      <LinearLayout
         android:id="@+id/button_nav_bar"
-        android:layout_width="0dp"
-        android:layout_height="match_parent"
-        android:layout_weight="1"
+        android:layout_width="56dp"
+        android:layout_height="48dp"
         android:focusable="false"
-        android:padding="4dp"
-        android:src="@drawable/not_equal"
-        android:tint="?attr/mmOnCardBackground" />
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="3dp">
 
-      <ImageView
+        <ImageView
+          android:id="@+id/icon_nav_bar"
+          android:layout_width="20dp"
+          android:layout_height="20dp"
+          android:src="@drawable/ic_mm_navbar_show"
+          android:tint="?attr/mmOnCardBackground" />
+
+        <TextView
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
+          android:layout_marginTop="2dp"
+          android:ellipsize="end"
+          android:maxLines="1"
+          android:text="@string/menu_nav_bar"
+          android:textColor="?attr/mmOnCardBackground"
+          android:textSize="9sp" />
+      </LinearLayout>
+
+      <LinearLayout
         android:id="@+id/button_power"
-        android:layout_width="0dp"
-        android:layout_height="match_parent"
-        android:layout_weight="1"
+        android:layout_width="56dp"
+        android:layout_height="48dp"
         android:focusable="false"
-        android:padding="4dp"
-        android:src="@drawable/power"
-        android:tint="?attr/mmOnCardBackground" />
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="3dp">
 
-      <ImageView
+        <ImageView
+          android:layout_width="20dp"
+          android:layout_height="20dp"
+          android:src="@drawable/ic_mm_power"
+          android:tint="?attr/mmOnCardBackground" />
+
+        <TextView
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
+          android:layout_marginTop="2dp"
+          android:ellipsize="end"
+          android:maxLines="1"
+          android:text="@string/menu_power"
+          android:textColor="?attr/mmOnCardBackground"
+          android:textSize="9sp" />
+      </LinearLayout>
+
+      <LinearLayout
         android:id="@+id/button_light"
-        android:layout_width="0dp"
-        android:layout_height="match_parent"
-        android:layout_weight="1"
+        android:layout_width="56dp"
+        android:layout_height="48dp"
         android:focusable="false"
-        android:padding="4dp"
-        android:src="@drawable/lightbulb_off"
-        android:tint="?attr/mmOnCardBackground" />
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="3dp">
+
+        <ImageView
+          android:id="@+id/icon_light"
+          android:layout_width="20dp"
+          android:layout_height="20dp"
+          android:src="@drawable/ic_mm_light_on"
+          android:tint="?attr/mmOnCardBackground" />
+
+        <TextView
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
+          android:layout_marginTop="2dp"
+          android:ellipsize="end"
+          android:maxLines="1"
+          android:text="@string/menu_light"
+          android:textColor="?attr/mmOnCardBackground"
+          android:textSize="9sp" />
+      </LinearLayout>
     </LinearLayout>
 
   </LinearLayout>

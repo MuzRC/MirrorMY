@@ -52,8 +52,10 @@ public class FullActivity extends Activity implements SensorEventListener {
 
     activityFullBinding.barView.setVisibility(View.GONE);
     setNavBarHide(device.showNavBarOnConnect);
+    light = !device.lightOffOnConnect;
+    updateLightIcon();
     autoRotate = AppData.setting.getAutoRotate();
-    activityFullBinding.buttonAutoRotate.setImageResource(autoRotate ? R.drawable.un_auto : R.drawable.auto);
+    updateAutoRotateIcon();
     if (!Objects.equals(device.startApp, "")) {
       activityFullBinding.buttonHome.setVisibility(View.GONE);
       activityFullBinding.buttonSwitch.setVisibility(View.GONE);
@@ -106,6 +108,22 @@ public class FullActivity extends Activity implements SensorEventListener {
     }
   }
 
+  private void updateAutoRotateIcon() {
+    activityFullBinding.buttonAutoRotate.setImageResource(autoRotate ? R.drawable.ic_mm_auto_rotate_on : R.drawable.ic_mm_auto_rotate_off);
+    int tint = autoRotate
+      ? ViewTools.resolveThemeColor(this, R.attr.mmButton, getResources().getColor(R.color.button))
+      : ViewTools.resolveThemeColor(this, R.attr.mmOnBackgroundSecond, getResources().getColor(R.color.onBackgroundSecond));
+    activityFullBinding.buttonAutoRotate.setImageTintList(ColorStateList.valueOf(tint));
+  }
+
+  private void updateLightIcon() {
+    activityFullBinding.iconLight.setImageResource(light ? R.drawable.ic_mm_light_on : R.drawable.ic_mm_light_off);
+    int tint = light
+      ? ViewTools.resolveThemeColor(this, R.attr.mmButton, getResources().getColor(R.color.button))
+      : ViewTools.resolveThemeColor(this, R.attr.mmOnCardBackgroundSecond, getResources().getColor(R.color.onCardBackgroundSecond));
+    activityFullBinding.iconLight.setImageTintList(ColorStateList.valueOf(tint));
+  }
+
   private void setButtonListener() {
     activityFullBinding.buttonBack.setOnClickListener(v -> clientController.handleAction("buttonBack", null, 0));
     activityFullBinding.buttonHome.setOnClickListener(v -> clientController.handleAction("buttonHome", null, 0));
@@ -131,7 +149,7 @@ public class FullActivity extends Activity implements SensorEventListener {
     });
     activityFullBinding.buttonLight.setOnClickListener(v -> {
       light = !light;
-      activityFullBinding.buttonLight.setImageResource(light ? R.drawable.lightbulb_off : R.drawable.lightbulb);
+      updateLightIcon();
       clientController.handleAction(light ? "buttonLight" : "buttonLightOff", null, 0);
       changeBarView();
     });
@@ -139,13 +157,17 @@ public class FullActivity extends Activity implements SensorEventListener {
     activityFullBinding.buttonAutoRotate.setOnClickListener(v -> {
       autoRotate = !autoRotate;
       AppData.setting.setAutoRotate(autoRotate);
-      activityFullBinding.buttonAutoRotate.setImageResource(autoRotate ? R.drawable.un_auto : R.drawable.auto);
+      updateAutoRotateIcon();
     });
   }
 
   private void setNavBarHide(boolean isShow) {
     activityFullBinding.navBar.setVisibility(isShow ? View.VISIBLE : View.GONE);
-    activityFullBinding.buttonNavBar.setImageResource(isShow ? R.drawable.not_equal : R.drawable.equals);
+    activityFullBinding.iconNavBar.setImageResource(isShow ? R.drawable.ic_mm_navbar_show : R.drawable.ic_mm_navbar_hide);
+    int navIconTint = isShow
+      ? ViewTools.resolveThemeColor(this, R.attr.mmButton, getResources().getColor(R.color.button))
+      : ViewTools.resolveThemeColor(this, R.attr.mmOnCardBackgroundSecond, getResources().getColor(R.color.onCardBackgroundSecond));
+    activityFullBinding.iconNavBar.setImageTintList(ColorStateList.valueOf(navIconTint));
     activityFullBinding.textureViewLayout.post(this::updateMaxSize);
     int tint = isShow
       ? ViewTools.resolveThemeColor(this, R.attr.mmOnCardBackground, getResources().getColor(R.color.onCardBackground))

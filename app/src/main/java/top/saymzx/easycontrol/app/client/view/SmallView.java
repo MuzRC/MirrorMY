@@ -1,6 +1,8 @@
 package top.saymzx.easycontrol.app.client.view;
 
 import android.annotation.SuppressLint;
+import android.content.Context;
+import android.content.res.ColorStateList;
 import android.graphics.Outline;
 import android.graphics.PixelFormat;
 import android.os.Build;
@@ -37,9 +39,8 @@ public class SmallView extends ViewOutlineProvider {
   private boolean isShow = false;
   private boolean light = true;
 
-  private final ModuleSmallViewBinding smallView = ModuleSmallViewBinding.inflate(
-    LayoutInflater.from(new ContextThemeWrapper(AppData.applicationContext, ViewTools.getThemeResId(AppData.setting.getTheme())))
-  );
+  private final Context themedContext = new ContextThemeWrapper(AppData.applicationContext, ViewTools.getThemeResId(AppData.setting.getTheme()));
+  private final ModuleSmallViewBinding smallView = ModuleSmallViewBinding.inflate(LayoutInflater.from(themedContext));
   private final WindowManager.LayoutParams smallViewParams =
     new WindowManager.LayoutParams(
       WindowManager.LayoutParams.WRAP_CONTENT,
@@ -58,6 +59,8 @@ public class SmallView extends ViewOutlineProvider {
     if (device == null || clientController == null) return;
     smallViewParams.gravity = Gravity.START | Gravity.TOP;
     setNavBarHide(device.showNavBarOnConnect);
+    light = !device.lightOffOnConnect;
+    updateLightIcon();
     setFloatVideoListener();
     setReSizeListener();
     setBarListener();
@@ -94,6 +97,14 @@ public class SmallView extends ViewOutlineProvider {
       isShow = false;
     } catch (Exception ignored) {
     }
+  }
+
+  private void updateLightIcon() {
+    smallView.iconLight.setImageResource(light ? R.drawable.ic_mm_light_on : R.drawable.ic_mm_light_off);
+    int tint = light
+      ? ViewTools.resolveThemeColor(themedContext, R.attr.mmButton, themedContext.getResources().getColor(R.color.button))
+      : ViewTools.resolveThemeColor(themedContext, R.attr.mmOnCardBackgroundSecond, themedContext.getResources().getColor(R.color.onCardBackgroundSecond));
+    smallView.iconLight.setImageTintList(ColorStateList.valueOf(tint));
   }
 
   @SuppressLint("ClickableViewAccessibility")
@@ -177,7 +188,7 @@ public class SmallView extends ViewOutlineProvider {
     });
     smallView.buttonLight.setOnClickListener(v -> {
       light = !light;
-      smallView.buttonLight.setImageResource(light ? R.drawable.lightbulb_off : R.drawable.lightbulb);
+      updateLightIcon();
       clientController.handleAction(light ? "buttonLight" : "buttonLightOff", null, 0);
       changeBarView();
     });
@@ -185,7 +196,11 @@ public class SmallView extends ViewOutlineProvider {
 
   private void setNavBarHide(boolean isShow) {
     smallView.navBar.setVisibility(isShow ? View.VISIBLE : View.GONE);
-    smallView.buttonNavBar.setImageResource(isShow ? R.drawable.not_equal : R.drawable.equals);
+    smallView.iconNavBar.setImageResource(isShow ? R.drawable.ic_mm_navbar_show : R.drawable.ic_mm_navbar_hide);
+    int tint = isShow
+      ? ViewTools.resolveThemeColor(themedContext, R.attr.mmButton, themedContext.getResources().getColor(R.color.button))
+      : ViewTools.resolveThemeColor(themedContext, R.attr.mmOnCardBackgroundSecond, themedContext.getResources().getColor(R.color.onCardBackgroundSecond));
+    smallView.iconNavBar.setImageTintList(ColorStateList.valueOf(tint));
   }
 
   private void changeBarView() {
