@@ -1,6 +1,6 @@
 {
-  "latestVersion": "1.0.6",
-  "versionCode": 6,
-  "releaseNotes": "- Mempertingkatkan kestabilan aplikasi agar berfungsi dengan lebih lancar tanpa gangguan.\n- Menambah ciri kemas kini manual baharu di dalam aplikasi untuk proses muat turun dan pemasangan yang lebih mudah.\n- Membuka ruang penambahbaikan berterusan untuk keselamatan dan ketelusan aplikasi.",
-  "downloadUrl": "https://github.com/MuzRC/MirrorMY/releases/download/v1.0.6/MirrorMY-v1.0.6-signed.apk"
+  "latestVersion": "1.0.9",
+  "versionCode": 9,
+  "releaseNotes": "- Memperbaiki paparan teks dan mesej agar lebih kemas dan mudah dibaca.\n- Mengemas kini format panduan pengguna untuk pengalaman yang lebih lancar.",
+  "downloadUrl": "https://github.com/MuzRC/MirrorMY/releases/download/v1.0.9/MirrorMY-v1.0.9-signed.apk"
 }
