@@ -117,7 +117,7 @@
   <string name="toast_config">Invalid input</string>
   <string name="toast_no_browser">No default browser found</string>
   <string name="toast_address_error">Invalid address format</string>
-  <string name="toast_timeout">Timeout</string>
+  <string name="toast_timeout">Timeout. Check ADB port 5555, stop Termux/PC adb server, &amp; tap Allow on target device.</string>
   <string name="toast_connect_server">Failed to connect to device server</string>
   <string name="toast_stream_closed">Disconnected</string>
   <string name="toast_float_per">Floating window permission required</string>
@@ -135,4 +135,19 @@
   <string name="update_downloading">Downloading update...</string>
   <string name="update_ready_install">Update ready to install:</string>
   <string name="update_failed">Update download failed.</string>
+
+  <!-- Guide & Permissions Phase 3 -->
+  <string name="set_other_guide">How to Use</string>
+  <string name="guide_content">1. Enable USB Debugging on the target device (phone/tablet/TV).
+
+2. USB Connection: Connect both devices via USB cable and tap Allow on the target screen. Long-press the Wired card &gt; Enable wireless to open port 5555.
+
+3. Wi-Fi Connection: Ensure both devices share the same Wi-Fi and port 5555 is open (adb tcpip 5555). If you used Termux/PC ADB, run adb kill-server first to free the port.
+
+4. Add Device: Tap +, enter Name &amp; IP Address (without :5555), tap Save, then tap the device card.
+
+5. Controls: Drag the top bar to move, tap it once for quick actions, and drag the bottom-right corner to resize.</string>
+  <string name="update_install_perm_title">Install Permission Required</string>
+  <string name="update_install_perm_msg">Please allow MirrorMY to install unknown apps so updates can install automatically after downloading.</string>
+  <string name="update_download_anyway">Download Anyway</string>
 </resources>

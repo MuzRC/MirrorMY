@@ -23,7 +23,7 @@
         android:id="@+id/item_text"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="设置项"
+        android:text="Setting"
         android:textColor="?attr/mmOnCardBackground"
         android:textSize="@dimen/smallFont"
         tools:ignore="HardcodedText" />
@@ -34,10 +34,6 @@
       android:layout_width="wrap_content"
       android:layout_height="wrap_content"
       android:layout_marginStart="10dp"
-      android:thumbTint="?attr/mmButton"
-      android:thumbTintMode="multiply"
-      android:trackTint="?attr/mmButton"
-      android:trackTintMode="multiply"
       tools:ignore="UseSwitchCompatOrMaterialXml" />
   </LinearLayout>
 
@@ -46,7 +42,7 @@
     android:layout_width="wrap_content"
     android:layout_height="wrap_content"
     android:layout_marginStart="10dp"
-    android:text="辅助说明"
+    android:text="Detail"
     android:textColor="?attr/mmOnCardBackgroundSecond"
     android:textSize="@dimen/smallSmallFont"
     tools:ignore="HardcodedText" />

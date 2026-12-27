@@ -29,7 +29,6 @@ public class MyBroadcastReceiver extends BroadcastReceiver {
 
   private DeviceListAdapter deviceListAdapter;
 
-  // 注册广播
   @SuppressLint("UnspecifiedRegisterReceiverFlag")
   public void register(Context context) {
     IntentFilter filter = new IntentFilter();
@@ -40,31 +39,45 @@ public class MyBroadcastReceiver extends BroadcastReceiver {
     filter.addAction(ACTION_UPDATE_DEVICE_LIST);
     filter.addAction(ACTION_CONTROL);
     filter.addAction(ACTION_SCREEN_OFF);
-    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) context.registerReceiver(this, filter, Context.RECEIVER_EXPORTED);
-    else context.registerReceiver(this, filter);
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+      context.registerReceiver(this, filter, Context.RECEIVER_EXPORTED);
+    } else {
+      context.registerReceiver(this, filter);
+    }
   }
 
   public void unRegister(Context context) {
-    context.unregisterReceiver(this);
+    try {
+      context.unregisterReceiver(this);
+    } catch (Exception ignored) {
+    }
   }
 
   @Override
   public void onReceive(Context context, Intent intent) {
+    if (intent == null) return;
     String action = intent.getAction();
-    if (UsbManager.ACTION_USB_DEVICE_ATTACHED.equals(action)) AppData.uiHandler.postDelayed(() -> onConnectUsb(context, intent), 1000);
-    else if (ACTION_UPDATE_USB.equals(action) || ACTION_USB_PERMISSION.equals(action) || UsbManager.ACTION_USB_DEVICE_DETACHED.equals(action)) updateUSB();
-    else if (ACTION_SCREEN_OFF.equals(action)) handleScreenOff();
-    else if (ACTION_UPDATE_DEVICE_LIST.equals(action)) deviceListAdapter.update();
-    else if (ACTION_CONTROL.equals(action)) handleControl(intent);
+    if (UsbManager.ACTION_USB_DEVICE_ATTACHED.equals(action)) {
+      AppData.uiHandler.postDelayed(() -> onConnectUsb(context, intent), 1000);
+    } else if (ACTION_UPDATE_USB.equals(action) || ACTION_USB_PERMISSION.equals(action) || UsbManager.ACTION_USB_DEVICE_DETACHED.equals(action)) {
+      updateUSB();
+    } else if (ACTION_SCREEN_OFF.equals(action)) {
+      handleScreenOff();
+    } else if (ACTION_UPDATE_DEVICE_LIST.equals(action)) {
+      if (deviceListAdapter != null) deviceListAdapter.update();
+    } else if (ACTION_CONTROL.equals(action)) {
+      handleControl(intent);
+    }
   }
-
 
   public void setDeviceListAdapter(DeviceListAdapter deviceListAdapter) {
     this.deviceListAdapter = deviceListAdapter;
   }
 
   private void handleScreenOff() {
-    for (Device device : AdbTools.devicesList) Client.sendAction(device.uuid, "close", null, 0);
+    for (Device device : AdbTools.devicesList) {
+      Client.sendAction(device.uuid, "close", null, 0);
+    }
   }
 
   private void handleControl(Intent intent) {
@@ -75,10 +88,11 @@ public class MyBroadcastReceiver extends BroadcastReceiver {
       String cmd = intent.getStringExtra("cmd");
       if (cmd == null) return;
       Client.sendAction(uuid, action, ByteBuffer.wrap(cmd.getBytes()), 0);
-    } else Client.sendAction(uuid, action, null, 0);
+    } else {
+      Client.sendAction(uuid, action, null, 0);
+    }
   }
 
-  // 请求USB设备权限
   @SuppressLint({"MutableImplicitPendingIntent", "UnspecifiedImmutableFlag"})
   private void onConnectUsb(Context context, Intent intent) {
     UsbDevice usbDevice = intent.getParcelableExtra(UsbManager.EXTRA_DEVICE);
@@ -86,7 +100,13 @@ public class MyBroadcastReceiver extends BroadcastReceiver {
     if (!AppData.usbManager.hasPermission(usbDevice)) {
       Intent usbPermissionIntent = new Intent(ACTION_USB_PERMISSION);
       usbPermissionIntent.setPackage(AppData.applicationContext.getPackageName());
-      PendingIntent permissionIntent = PendingIntent.getBroadcast(context, 1, usbPermissionIntent, Build.VERSION.SDK_INT >= Build.VERSION_CODES.S ? PendingIntent.FLAG_MUTABLE : 0);
+      int piFlags = 0;
+      if (Build.VERSION.SDK_INT >= 34) {
+        piFlags = PendingIntent.FLAG_MUTABLE | PendingIntent.FLAG_ALLOW_UNSAFE_IMPLICIT_INTENT;
+      } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+        piFlags = PendingIntent.FLAG_MUTABLE;
+      }
+      PendingIntent permissionIntent = PendingIntent.getBroadcast(context, 1, usbPermissionIntent, piFlags);
       AppData.usbManager.requestPermission(usbDevice, permissionIntent);
     }
   }
@@ -96,12 +116,15 @@ public class MyBroadcastReceiver extends BroadcastReceiver {
     AdbTools.usbDevicesList.clear();
     for (Map.Entry<String, UsbDevice> entry : AppData.usbManager.getDeviceList().entrySet()) {
       UsbDevice usbDevice = entry.getValue();
-      if (usbDevice == null) return;
+      if (usbDevice == null) continue;
       if (AppData.usbManager.hasPermission(usbDevice)) {
-        // 有线设备使用序列号作为唯一标识符
-        String uuid = usbDevice.getSerialNumber();
-        if (uuid == null) return;
-        // 若没有该设备，则新建设备
+        String uuid;
+        try {
+          uuid = usbDevice.getSerialNumber();
+        } catch (Exception ignored) {
+          continue;
+        }
+        if (uuid == null || uuid.isEmpty()) continue;
         Device device = AppData.dbHelper.getByUUID(uuid);
         if (device == null) {
           device = new Device(uuid, Device.TYPE_LINK);
@@ -111,7 +134,7 @@ public class MyBroadcastReceiver extends BroadcastReceiver {
         AdbTools.usbDevicesList.put(uuid, usbDevice);
       }
     }
-    deviceListAdapter.update();
+    if (deviceListAdapter != null) deviceListAdapter.update();
   }
 
   public synchronized void resetUSB() {
@@ -119,11 +142,10 @@ public class MyBroadcastReceiver extends BroadcastReceiver {
     try {
       for (Map.Entry<String, UsbDevice> entry : AppData.usbManager.getDeviceList().entrySet()) {
         UsbDevice usbDevice = entry.getValue();
-        if (usbDevice == null) return;
+        if (usbDevice == null) continue;
         if (AppData.usbManager.hasPermission(usbDevice)) new UsbChannel(usbDevice).close();
       }
     } catch (Exception ignored) {
     }
   }
-
 }

@@ -5,12 +5,12 @@ Pencipta      : Musa Bin Sarudin (MuzRC)
 Repositori    : https://github.com/MuzRC/MirrorMY
 Platform      : Android (Java 8 + XML View Ringan, Tanpa Pustaka Luar)
 Asas Enjin    : Easycontrol v1.5.7 (Protokol Scrcpy + ADB Tempatan, 100% Offline)
-Application ID: com.muzrc.mirrormy (DISIAPKAN PADA FASA 1)
+Application ID: com.muzrc.mirrormy (SELESAI)
 JDK / Gradle  : Java 17 / Gradle 8.2 / AGP 8.2.2
 SDK           : compileSdk 34 | targetSdk 34 | minSdk 21
-Bahasa UI     : Dwi Bahasa (Bahasa Melayu Lalai & English — DISIAPKAN PADA FASA 1)
-Tema UI       : 4 Pilihan Tema Dalam App (Cyber Sapphire Lalai, Hitam-Emas, AMOLED Pekat, Cerah — DISIAPKAN PADA FASA 1)
-In-App Updater: Foreground Service + WakeLock/WifiLock + Auto-Install Anti-Freeze (DISIAPKAN PADA FASA 2)
+Bahasa UI     : Dwi Bahasa (Bahasa Melayu Lalai & English — SELESAI)
+Tema UI       : 4 Pilihan Tema Dalam App (Cyber Sapphire Lalai, Hitam-Emas, AMOLED Pekat, Cerah — SELESAI)
+In-App Updater: Foreground Service (dataSync API 34) + WakeLock/WifiLock + Semakan Izin + Auto-Install Anti-Freeze (SELESAI)
 
 ------------------------------------------------------------
 0. PERATURAN TERAS SESI (DILARANG DIPADAM)
@@ -37,42 +37,37 @@ In-App Updater: Foreground Service + WakeLock/WifiLock + Auto-Install Anti-Freez
   * Kemas kini app/build.gradle (applicationId com.muzrc.mirrormy & buang ic_launcher_dev).
   * Buang deklarasi ActiveActivity, mod 100% offline (Setting.getIsActive() sentiasa true).
   * Dwi Bahasa (Bahasa Melayu lalai & English) + 4 pilihan tema dalam app (Cyber Sapphire, Hitam-Emas, AMOLED Pekat, Cerah).
-- FASA 2 (MirrorMY_Fasa2_InAppUpdater.zip):
+- FASA 2 (MirrorMY_Fasa2_InAppUpdater.zip) & PEMBAIKAN FASA 2 (MirrorMY_Fasa2_Fix_All.zip):
   * Membina UpdateService (Foreground Service dataSync + PARTIAL_WAKE_LOCK & WifiLock untuk muat turun berterusan walaupun skrin dimatikan).
-  * Membina UpdateFileProvider (ContentProvider tulen tanpa pustaka luar) dan UpdateHelper.
-  * Bendera anti-gandaan (isDownloading & isInstalling) bagi mengelakkan aplikasi membeku (install freeze).
-  * Menambah butang "Semak Kemas Kini" dalam SetActivity.java dan kebenaran berkaitan dalam AndroidManifest.xml.
-- PEMBAIKAN FASA 2 / PRA-BINAAN (DIJANA DALAM MirrorMY_Fasa2_Fix_All.zip):
-  * Membaiki 4 ralat kompilasi CI: tambah AppData.ensureInit(Context) dan kemas kini panggilan dalam ViewTools.java, SetActivity.java, dan FullActivity.java.
-  * Menyelaraskan kunci JSON dalam UpdateHelper.java (latestVersion & downloadUrl) dengan output version.json daripada .github/workflows/build-apk.yml.
-  * Membuang sekatan isActive yang tertinggal dalam UsbActivity.java supaya pencetus USB berfungsi 100% offline.
-  * Menerapkan tema & bahasa penuh pada DeviceDetailActivity.java, IpActivity.java, dan AdbKeyActivity.java serta membaiki konteks ArrayAdapter (this) bagi mengelakkan crash Spinner.
-  * Mengemas kini background_cron.xml, background_round.xml, dan background_cron_stroke.xml kepada ?attr/mmCardBackground & ?attr/mmOnCardBackground.
-  * Menambah peraturan -keep R8 bagi UpdateService dan UpdateFileProvider dalam app/proguard-rules.pro.
+  * Membina UpdateFileProvider (ContentProvider tulen tanpa pustaka luar) dan UpdateHelper diselaraskan dengan version.json CI (latestVersion & downloadUrl).
+  * Membaiki AppData.ensureInit(Context), sekatan isActive dalam UsbActivity.java, tema/bahasa semua Activity, warna kad background_*.xml, dan peraturan R8 proguard-rules.pro.
+  * Pengesahan binaan hijau pertama Release APK dan ujian tema/bahasa pada peranti sebenar.
+- FASA 3 — PENUTUP & PENGUKUHAN (DIJANA DALAM MirrorMY_Fasa3_Final_Polish.zip):
+  * Keserasian Android 14+ (targetSdk 34): tambah FLAG_ALLOW_UNSAFE_IMPLICIT_INTENT pada PendingIntent USB dalam MyBroadcastReceiver.java (serta pengendalian selamat updateUSB) dan ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC pada startForeground() dalam UpdateService.java.
+  * Pengukuhan In-App Updater: semakan izin masa jalan POST_NOTIFICATIONS (Android 13+) dan canRequestPackageInstalls() (Android 8+) dengan dialog pintasan tetapan dalam UpdateHelper.java.
+  * Pembaikan UI suis MATI vs HIDUP: ColorStateList dinamik (kelabu ketika MATI, warna aksen tema ketika HIDUP) dalam ViewTools.java & item_switch.xml supaya jelas pada semua 4 tema termasuk AMOLED Pekat.
+  * Penambahbaikan kebolehgunaan: menambah dialog "Panduan Guna" dwi bahasa dalam SetActivity.java, mesej tamat masa (toast_timeout) lebih jelas & semakan null selamat dalam ClientStream.java, serta scanAddress() thread-safe dan tag log MirrorMY_ dalam PublicTools.java.
 
 [SEDANG DILAKSANAKAN]
-- Ekstrak MirrorMY_Fasa2_Fix_All.zip ke root ~/MirrorMY dan push tanpa [skip ci] untuk menguji binaan Release APK hijau pertama di GitHub Actions.
+- Ekstrak MirrorMY_Fasa3_Final_Polish.zip ke root ~/MirrorMY dan push dengan [skip ci] dahulu mengikut arahan pengguna.
 
 [DALAM PERANCANGAN]
-- FASA 3 (UJIAN LAPANGAN & PELEPASAN):
-  * Pasang APK bertandatangan daripada GitHub Releases pada peranti sebenar.
-  * Uji kawalan skrin langsung (Wireless ADB & USB), penukaran 4 tema, dwi bahasa BM/EN, dan butang kemas kini manual dalam aplikasi.
+- PELEPASAN AKHIR (BILA SEDIA):
+  * Jalankan workflow GitHub Actions (atau push tanpa [skip ci]) untuk menerbitkan APK pelepasan muktamad dengan semua pengukuhan Fasa 3.
+  * Selesaikan ujian lapangan baki (sambungan wayarles selepas adb kill-server, USB, dan butang Semak Kemas Kini).
 
 ------------------------------------------------------------
-2. REKOD PERUBAHAN STRUKTUR FAIL (PEMBAIKAN FASA 2)
+2. REKOD PERUBAHAN STRUKTUR FAIL (FASA 3)
 ------------------------------------------------------------
 [DIUBAH]
-- app/src/main/java/top/saymzx/easycontrol/app/entity/AppData.java
-- app/src/main/java/top/saymzx/easycontrol/app/helper/ViewTools.java
+- app/src/main/java/top/saymzx/easycontrol/app/helper/MyBroadcastReceiver.java
+- app/src/main/java/top/saymzx/easycontrol/app/helper/PublicTools.java
+- app/src/main/java/top/saymzx/easycontrol/app/client/tools/ClientStream.java
+- app/src/main/java/top/saymzx/easycontrol/app/helper/UpdateService.java
 - app/src/main/java/top/saymzx/easycontrol/app/helper/UpdateHelper.java
+- app/src/main/java/top/saymzx/easycontrol/app/helper/ViewTools.java
 - app/src/main/java/top/saymzx/easycontrol/app/SetActivity.java
-- app/src/main/java/top/saymzx/easycontrol/app/client/view/FullActivity.java
-- app/src/main/java/top/saymzx/easycontrol/app/DeviceDetailActivity.java
-- app/src/main/java/top/saymzx/easycontrol/app/IpActivity.java
-- app/src/main/java/top/saymzx/easycontrol/app/AdbKeyActivity.java
-- app/src/main/java/top/saymzx/easycontrol/app/UsbActivity.java
-- app/src/main/res/drawable/background_cron.xml
-- app/src/main/res/drawable/background_round.xml
-- app/src/main/res/drawable/background_cron_stroke.xml
-- app/proguard-rules.pro
+- app/src/main/res/layout/item_switch.xml
+- app/src/main/res/values/strings.xml
+- app/src/main/res/values-en/strings.xml
 - handoff.txt

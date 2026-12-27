@@ -29,6 +29,7 @@ public class SetActivity extends Activity {
   }
 
   private void drawUi() {
+    activitySetBinding.setOther.addView(ViewTools.createTextCard(this, getString(R.string.set_other_guide), this::showGuideDialog).getRoot());
     activitySetBinding.setOther.addView(ViewTools.createTextCard(this, getString(R.string.set_other_ip), () -> startActivity(new Intent(this, IpActivity.class))).getRoot());
     activitySetBinding.setOther.addView(ViewTools.createTextCard(this, getString(R.string.set_other_custom_key), () -> startActivity(new Intent(this, AdbKeyActivity.class))).getRoot());
     activitySetBinding.setOther.addView(ViewTools.createTextCard(this, getString(R.string.set_other_reset_key), () -> {
@@ -49,6 +50,14 @@ public class SetActivity extends Activity {
     activitySetBinding.setAbout.addView(ViewTools.createTextCard(this, getString(R.string.set_about_website), () -> PublicTools.startUrl(this, "https://github.com/MuzRC/MirrorMY")).getRoot());
     activitySetBinding.setAbout.addView(ViewTools.createTextCard(this, getString(R.string.set_about_privacy), null).getRoot());
     activitySetBinding.setAbout.addView(ViewTools.createTextCard(this, getString(R.string.set_about_version) + BuildConfig.VERSION_NAME, () -> UpdateHelper.checkForUpdate(this)).getRoot());
+  }
+
+  private void showGuideDialog() {
+    new AlertDialog.Builder(this)
+      .setTitle(R.string.set_other_guide)
+      .setMessage(R.string.guide_content)
+      .setPositiveButton(android.R.string.ok, null)
+      .show();
   }
 
   private String getCurrentThemeLabel() {

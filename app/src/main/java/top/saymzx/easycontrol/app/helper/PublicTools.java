@@ -19,7 +19,9 @@ import java.net.InetSocketAddress;
 import java.net.NetworkInterface;
 import java.net.Socket;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Enumeration;
+import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
@@ -33,12 +35,10 @@ import top.saymzx.easycontrol.app.entity.AppData;
 
 public class PublicTools {
 
-  // DP转PX
   public static int dp2px(Float dp) {
     return (int) (dp * getScreenSize().density);
   }
 
-  // 解析地址
   public static String getIp(String address) throws IOException {
     if (address.contains("*")) {
       if (address.equals("*gateway*")) address = getGateway();
@@ -47,7 +47,6 @@ public class PublicTools {
     return address;
   }
 
-  // 获取IP地址
   public static Pair<ArrayList<String>, ArrayList<String>> getLocalIp() {
     ArrayList<String> ipv4Addresses = new ArrayList<>();
     ArrayList<String> ipv6Addresses = new ArrayList<>();
@@ -69,24 +68,18 @@ public class PublicTools {
     return new Pair<>(ipv4Addresses, ipv6Addresses);
   }
 
-  // 获取网关地址
   public static String getGateway() {
     int ip = AppData.wifiManager.getDhcpInfo().gateway;
-    // 没有wifi时，设置为1.1.1.1
     if (ip == 0) ip = 16843009;
     return decodeIntToIp(ip, 4);
   }
 
-  // 获取子网地址
   public static String getNetAddress() {
     int ip = AppData.wifiManager.getDhcpInfo().gateway;
-    // 没有wifi时，设置为1.1.1.1
     if (ip == 0) ip = 16843009;
-    // 因为此标识符使用场景有限，为了节省资源，默认地址为24位掩码地址
     return decodeIntToIp(ip, 3);
   }
 
-  // 解析地址
   private static String decodeIntToIp(int ip, int len) {
     if (len < 1 || len > 4) return "";
     StringBuilder builder = new StringBuilder();
@@ -106,7 +99,6 @@ public class PublicTools {
     return builder.toString();
   }
 
-  // 浏览器打开
   public static void startUrl(Context context, String url) {
     try {
       Intent intent = new Intent(Intent.ACTION_VIEW);
@@ -119,18 +111,18 @@ public class PublicTools {
     }
   }
 
-  // 日志
   public static void logToast(String type, String msg, boolean showToast) {
-    Log.e("Easycontrol_" + type, msg);
-    if (showToast) AppData.uiHandler.post(() -> Toast.makeText(AppData.applicationContext, type + ":" + msg, Toast.LENGTH_SHORT).show());
+    Log.e("MirrorMY_" + type, msg);
+    if (showToast && AppData.uiHandler != null && AppData.applicationContext != null) {
+      int duration = msg != null && msg.length() > 35 ? Toast.LENGTH_LONG : Toast.LENGTH_SHORT;
+      AppData.uiHandler.post(() -> Toast.makeText(AppData.applicationContext, type + ": " + msg, duration).show());
+    }
   }
 
-  // 获取密钥文件
   public static Pair<File, File> getAdbKeyFile(Context context) {
     return new Pair<>(new File(context.getApplicationContext().getFilesDir(), "public.key"), new File(context.getApplicationContext().getFilesDir(), "private.key"));
   }
 
-  // 读取密钥
   public static AdbKeyPair readAdbKeyPair() {
     try {
       AdbKeyPair.setAdbBase64(new AdbBase64() {
@@ -152,7 +144,6 @@ public class PublicTools {
     }
   }
 
-  // 生成密钥
   public static AdbKeyPair reGenerateAdbKeyPair() {
     try {
       Pair<File, File> adbKeyFile = PublicTools.getAdbKeyFile(AppData.applicationContext);
@@ -163,7 +154,6 @@ public class PublicTools {
     }
   }
 
-  // 获取设备当前分辨率
   public static DisplayMetrics getScreenSize() {
     DisplayMetrics screenSize = new DisplayMetrics();
     Display display = AppData.windowManager.getDefaultDisplay();
@@ -171,23 +161,19 @@ public class PublicTools {
     return screenSize;
   }
 
-  // 扫描局域网设备
   public static ArrayList<String> scanAddress() {
-    ArrayList<String> scannedAddresses = new ArrayList<>();
-    ExecutorService executor = Executors.newFixedThreadPool(256);
+    List<String> scannedAddresses = Collections.synchronizedList(new ArrayList<>());
+    ExecutorService executor = Executors.newFixedThreadPool(128);
     ArrayList<String> ipv4List = getLocalIp().first;
     for (String ipv4 : ipv4List) {
-      Matcher matcher = Pattern.compile("(\\d+\\.\\d+\\.\\d+)").matcher(ipv4);
+      Matcher matcher = Pattern.compile("(\d+\.\d+\.\d+)").matcher(ipv4);
       if (matcher.find()) {
         String subnet = matcher.group(1);
         for (int i = 1; i <= 255; i++) {
           String host = subnet + "." + i;
           executor.execute(() -> {
-            try {
-              Socket socket = new Socket();
+            try (Socket socket = new Socket()) {
               socket.connect(new InetSocketAddress(host, 5555), 800);
-              socket.close();
-              // 标注本机
               scannedAddresses.add(host + (host.equals(ipv4) ? " (" + AppData.applicationContext.getString(R.string.main_scan_device_local) + ")" : ""));
             } catch (Exception ignored) {
             }
@@ -197,11 +183,9 @@ public class PublicTools {
     }
     executor.shutdown();
     try {
-      while (!executor.awaitTermination(1, TimeUnit.SECONDS)) {
-      }
+      executor.awaitTermination(10, TimeUnit.SECONDS);
     } catch (InterruptedException ignored) {
     }
-    return scannedAddresses;
+    return new ArrayList<>(scannedAddresses);
   }
-
 }

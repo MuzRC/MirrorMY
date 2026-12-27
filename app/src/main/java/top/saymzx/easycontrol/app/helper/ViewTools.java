@@ -4,8 +4,10 @@ import android.app.Activity;
 import android.app.AlertDialog;
 import android.app.Dialog;
 import android.content.Context;
+import android.content.res.ColorStateList;
 import android.content.res.Configuration;
 import android.content.res.Resources;
+import android.graphics.Color;
 import android.os.Build;
 import android.util.Pair;
 import android.util.TypedValue;
@@ -67,6 +69,10 @@ public class ViewTools {
       return typedValue.data != 0;
     }
     return fallback;
+  }
+
+  private static int withAlpha(int color, int alpha) {
+    return Color.argb(alpha, Color.red(color), Color.green(color), Color.blue(color));
   }
 
   public static void setFullScreen(Activity context) {
@@ -163,6 +169,20 @@ public class ViewTools {
     switchView.itemText.setText(text);
     switchView.itemDetail.setText(textDetail);
     switchView.itemSwitch.setChecked(config);
+
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+      int accent = resolveThemeColor(context, R.attr.mmButton, Color.CYAN);
+      boolean isLight = resolveThemeBoolean(context, R.attr.mmIsLightTheme, false);
+      int offThumb = isLight ? Color.parseColor("#9CA3AF") : Color.parseColor("#6B7280");
+      int offTrack = isLight ? Color.parseColor("#D1D5DB") : Color.parseColor("#374151");
+      int[][] states = new int[][]{
+        new int[]{android.R.attr.state_checked},
+        new int[]{}
+      };
+      switchView.itemSwitch.setThumbTintList(new ColorStateList(states, new int[]{accent, offThumb}));
+      switchView.itemSwitch.setTrackTintList(new ColorStateList(states, new int[]{withAlpha(accent, 128), offTrack}));
+    }
+
     if (function != null) switchView.itemSwitch.setOnCheckedChangeListener((buttonView, checked) -> function.run(checked));
     return switchView;
   }

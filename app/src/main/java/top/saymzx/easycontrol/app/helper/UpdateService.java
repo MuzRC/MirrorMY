@@ -7,6 +7,7 @@ import android.app.PendingIntent;
 import android.app.Service;
 import android.content.Context;
 import android.content.Intent;
+import android.content.pm.ServiceInfo;
 import android.net.Uri;
 import android.net.wifi.WifiManager;
 import android.os.Build;
@@ -61,7 +62,14 @@ public class UpdateService extends Service {
       return START_NOT_STICKY;
     }
     isInstalling.set(false);
-    startForeground(NOTIF_ID, buildNotification(getString(R.string.update_downloading) + " " + (version != null ? version : ""), 0, true));
+
+    Notification initialNotif = buildNotification(getString(R.string.update_downloading) + " " + (version != null ? version : ""), 0, true);
+    if (Build.VERSION.SDK_INT >= 34) {
+      startForeground(NOTIF_ID, initialNotif, ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC);
+    } else {
+      startForeground(NOTIF_ID, initialNotif);
+    }
+
     acquireLocks();
     new Thread(() -> downloadAndInstall(url, version)).start();
     return START_NOT_STICKY;
@@ -147,7 +155,11 @@ public class UpdateService extends Service {
       if (conn != null) conn.disconnect();
       isDownloading.set(false);
       releaseLocks();
-      stopForeground(false);
+      if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+        stopForeground(STOP_FOREGROUND_DETACH);
+      } else {
+        stopForeground(false);
+      }
       stopSelf();
     }
   }

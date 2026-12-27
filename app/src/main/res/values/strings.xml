@@ -117,7 +117,7 @@
   <string name="toast_config">Maklumat tidak sah</string>
   <string name="toast_no_browser">Tiada pelayar lalai ditemui</string>
   <string name="toast_address_error">Format alamat tidak sah</string>
-  <string name="toast_timeout">Tamat masa</string>
+  <string name="toast_timeout">Tamat masa. Semak port ADB 5555, tutup adb Termux/PC, &amp; tekan Allow di peranti sasaran.</string>
   <string name="toast_connect_server">Gagal menyambung ke pelayan peranti</string>
   <string name="toast_stream_closed">Sambungan terputus</string>
   <string name="toast_float_per">Kebenaran tetingkap terapung diperlukan</string>
@@ -135,4 +135,19 @@
   <string name="update_downloading">Memuat turun kemas kini...</string>
   <string name="update_ready_install">Kemas kini sedia dipasang:</string>
   <string name="update_failed">Muat turun kemas kini gagal.</string>
+
+  <!-- Panduan & Kebenaran Fasa 3 -->
+  <string name="set_other_guide">Panduan Guna</string>
+  <string name="guide_content">1. Aktifkan USB Debugging pada peranti sasaran (telefon/tablet/TV).
+
+2. Sambungan USB: Cucuk kabel USB terus antara dua peranti, tekan Allow pada peranti sasaran. Tekan lama kad Berwayar &gt; Buka Wayarles untuk hidupkan port 5555.
+
+3. Sambungan Wi-Fi: Pastikan kedua-dua peranti pada Wi-Fi sama dan port 5555 terbuka (adb tcpip 5555). Jika pernah guna Termux/PC, jalankan adb kill-server dahulu supaya port tidak disekat.
+
+4. Tambah Peranti: Tekan +, isi Nama &amp; Alamat IP (tanpa :5555), kemudian Simpan dan ketik kad peranti.
+
+5. Kawalan: Seret garisan atas tetingkap untuk pindah, ketik sekali untuk buka menu, dan seret bucu kanan bawah untuk ubah saiz.</string>
+  <string name="update_install_perm_title">Kebenaran Pemasangan Diperlukan</string>
+  <string name="update_install_perm_msg">Sila benarkan MirrorMY memasang aplikasi tidak diketahui supaya kemas kini dapat dipasang secara automatik selepas muat turun selesai.</string>
+  <string name="update_download_anyway">Muat Turun Dahulu</string>
 </resources>
