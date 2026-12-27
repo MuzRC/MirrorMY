@@ -166,7 +166,7 @@ public class PublicTools {
     ExecutorService executor = Executors.newFixedThreadPool(128);
     ArrayList<String> ipv4List = getLocalIp().first;
     for (String ipv4 : ipv4List) {
-      Matcher matcher = Pattern.compile("(\d+\.\d+\.\d+)").matcher(ipv4);
+      Matcher matcher = Pattern.compile("(\\d+\\.\\d+\\.\\d+)").matcher(ipv4);
       if (matcher.find()) {
         String subnet = matcher.group(1);
         for (int i = 1; i <= 255; i++) {

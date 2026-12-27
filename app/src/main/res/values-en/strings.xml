@@ -138,15 +138,7 @@
 
   <!-- Guide & Permissions Phase 3 -->
   <string name="set_other_guide">How to Use</string>
-  <string name="guide_content">1. Enable USB Debugging on the target device (phone/tablet/TV).
-
-2. USB Connection: Connect both devices via USB cable and tap Allow on the target screen. Long-press the Wired card &gt; Enable wireless to open port 5555.
-
-3. Wi-Fi Connection: Ensure both devices share the same Wi-Fi and port 5555 is open (adb tcpip 5555). If you used Termux/PC ADB, run adb kill-server first to free the port.
-
-4. Add Device: Tap +, enter Name &amp; IP Address (without :5555), tap Save, then tap the device card.
-
-5. Controls: Drag the top bar to move, tap it once for quick actions, and drag the bottom-right corner to resize.</string>
+  <string name="guide_content">1. Enable USB Debugging on the target device (phone/tablet/TV).\n\n2. USB Connection: Connect both devices via USB cable and tap Allow on the target screen. Long-press the Wired card &gt; Enable wireless to open port 5555.\n\n3. Wi-Fi Connection: Ensure both devices share the same Wi-Fi and port 5555 is open (adb tcpip 5555). If you used Termux/PC ADB, run adb kill-server first to free the port.\n\n4. Add Device: Tap +, enter Name &amp; IP Address (without :5555), tap Save, then tap the device card.\n\n5. Controls: Drag the top bar to move, tap it once for quick actions, and drag the bottom-right corner to resize.</string>
   <string name="update_install_perm_title">Install Permission Required</string>
   <string name="update_install_perm_msg">Please allow MirrorMY to install unknown apps so updates can install automatically after downloading.</string>
   <string name="update_download_anyway">Download Anyway</string>

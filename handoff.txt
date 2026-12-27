@@ -42,32 +42,30 @@ In-App Updater: Foreground Service (dataSync API 34) + WakeLock/WifiLock + Semak
   * Membina UpdateFileProvider (ContentProvider tulen tanpa pustaka luar) dan UpdateHelper diselaraskan dengan version.json CI (latestVersion & downloadUrl).
   * Membaiki AppData.ensureInit(Context), sekatan isActive dalam UsbActivity.java, tema/bahasa semua Activity, warna kad background_*.xml, dan peraturan R8 proguard-rules.pro.
   * Pengesahan binaan hijau pertama Release APK dan ujian tema/bahasa pada peranti sebenar.
-- FASA 3 — PENUTUP & PENGUKUHAN (DIJANA DALAM MirrorMY_Fasa3_Final_Polish.zip):
+- FASA 3 — PENUTUP & PENGUKUHAN (MirrorMY_Fasa3_Final_Polish.zip):
   * Keserasian Android 14+ (targetSdk 34): tambah FLAG_ALLOW_UNSAFE_IMPLICIT_INTENT pada PendingIntent USB dalam MyBroadcastReceiver.java (serta pengendalian selamat updateUSB) dan ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC pada startForeground() dalam UpdateService.java.
   * Pengukuhan In-App Updater: semakan izin masa jalan POST_NOTIFICATIONS (Android 13+) dan canRequestPackageInstalls() (Android 8+) dengan dialog pintasan tetapan dalam UpdateHelper.java.
   * Pembaikan UI suis MATI vs HIDUP: ColorStateList dinamik (kelabu ketika MATI, warna aksen tema ketika HIDUP) dalam ViewTools.java & item_switch.xml supaya jelas pada semua 4 tema termasuk AMOLED Pekat.
-  * Penambahbaikan kebolehgunaan: menambah dialog "Panduan Guna" dwi bahasa dalam SetActivity.java, mesej tamat masa (toast_timeout) lebih jelas & semakan null selamat dalam ClientStream.java, serta scanAddress() thread-safe dan tag log MirrorMY_ dalam PublicTools.java.
+  * Menambah dialog "Panduan Guna" dwi bahasa dalam SetActivity.java, mesej toast_timeout lebih jelas, dan scanAddress() thread-safe.
+- HOTFIX FASA 3 (DIJANA DALAM MirrorMY_Fasa3_Hotfix.zip):
+  * Membaiki aksara escape \n dalam rentetan app_process pada ClientStream.java supaya lulus kompilasi javac.
+  * Membaiki tanda backslash berganda regex IP (\d+\.\d+\.\d+) dalam PublicTools.java.
+  * Menukar pemisah perenggan guide_content dalam values/strings.xml & values-en/strings.xml kepada \n\n supaya paparan dialog kemas.
 
 [SEDANG DILAKSANAKAN]
-- Ekstrak MirrorMY_Fasa3_Final_Polish.zip ke root ~/MirrorMY dan push dengan [skip ci] dahulu mengikut arahan pengguna.
+- Ekstrak MirrorMY_Fasa3_Hotfix.zip ke root ~/MirrorMY, selaraskan dengan git pull --rebase origin main, dan push ke GitHub untuk membina Release APK pelepasan muktamad.
 
 [DALAM PERANCANGAN]
-- PELEPASAN AKHIR (BILA SEDIA):
-  * Jalankan workflow GitHub Actions (atau push tanpa [skip ci]) untuk menerbitkan APK pelepasan muktamad dengan semua pengukuhan Fasa 3.
-  * Selesaikan ujian lapangan baki (sambungan wayarles selepas adb kill-server, USB, dan butang Semak Kemas Kini).
+- UJIAN LAPANGAN BAKI:
+  * Pasang Release APK muktamad daripada GitHub Releases.
+  * Uji sambungan wayarles (selepas adb kill-server pada Termux), sambungan USB, butang Semak Kemas Kini, serta izin Notifikasi & Pasang Aplikasi Tidak Diketahui.
 
 ------------------------------------------------------------
-2. REKOD PERUBAHAN STRUKTUR FAIL (FASA 3)
+2. REKOD PERUBAHAN STRUKTUR FAIL (HOTFIX FASA 3)
 ------------------------------------------------------------
 [DIUBAH]
-- app/src/main/java/top/saymzx/easycontrol/app/helper/MyBroadcastReceiver.java
-- app/src/main/java/top/saymzx/easycontrol/app/helper/PublicTools.java
 - app/src/main/java/top/saymzx/easycontrol/app/client/tools/ClientStream.java
-- app/src/main/java/top/saymzx/easycontrol/app/helper/UpdateService.java
-- app/src/main/java/top/saymzx/easycontrol/app/helper/UpdateHelper.java
-- app/src/main/java/top/saymzx/easycontrol/app/helper/ViewTools.java
-- app/src/main/java/top/saymzx/easycontrol/app/SetActivity.java
-- app/src/main/res/layout/item_switch.xml
+- app/src/main/java/top/saymzx/easycontrol/app/helper/PublicTools.java
 - app/src/main/res/values/strings.xml
 - app/src/main/res/values-en/strings.xml
 - handoff.txt

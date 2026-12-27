@@ -138,15 +138,7 @@
 
   <!-- Panduan & Kebenaran Fasa 3 -->
   <string name="set_other_guide">Panduan Guna</string>
-  <string name="guide_content">1. Aktifkan USB Debugging pada peranti sasaran (telefon/tablet/TV).
-
-2. Sambungan USB: Cucuk kabel USB terus antara dua peranti, tekan Allow pada peranti sasaran. Tekan lama kad Berwayar &gt; Buka Wayarles untuk hidupkan port 5555.
-
-3. Sambungan Wi-Fi: Pastikan kedua-dua peranti pada Wi-Fi sama dan port 5555 terbuka (adb tcpip 5555). Jika pernah guna Termux/PC, jalankan adb kill-server dahulu supaya port tidak disekat.
-
-4. Tambah Peranti: Tekan +, isi Nama &amp; Alamat IP (tanpa :5555), kemudian Simpan dan ketik kad peranti.
-
-5. Kawalan: Seret garisan atas tetingkap untuk pindah, ketik sekali untuk buka menu, dan seret bucu kanan bawah untuk ubah saiz.</string>
+  <string name="guide_content">1. Aktifkan USB Debugging pada peranti sasaran (telefon/tablet/TV).\n\n2. Sambungan USB: Cucuk kabel USB terus antara dua peranti, tekan Allow pada peranti sasaran. Tekan lama kad Berwayar &gt; Buka Wayarles untuk hidupkan port 5555.\n\n3. Sambungan Wi-Fi: Pastikan kedua-dua peranti pada Wi-Fi sama dan port 5555 terbuka (adb tcpip 5555). Jika pernah guna Termux/PC, jalankan adb kill-server dahulu supaya port tidak disekat.\n\n4. Tambah Peranti: Tekan +, isi Nama &amp; Alamat IP (tanpa :5555), kemudian Simpan dan ketik kad peranti.\n\n5. Kawalan: Seret garisan atas tetingkap untuk pindah, ketik sekali untuk buka menu, dan seret bucu kanan bawah untuk ubah saiz.</string>
   <string name="update_install_perm_title">Kebenaran Pemasangan Diperlukan</string>
   <string name="update_install_perm_msg">Sila benarkan MirrorMY memasang aplikasi tidak diketahui supaya kemas kini dapat dipasang secara automatik selepas muat turun selesai.</string>
   <string name="update_download_anyway">Muat Turun Dahulu</string>
