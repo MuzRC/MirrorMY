@@ -12,7 +12,6 @@ dependencyResolutionManagement {
     mavenCentral()
   }
 }
-rootProject.name = "Easycontrol"
+rootProject.name = "MirrorMY"
 include ':app'
 include ':server'
-include ':cloud'

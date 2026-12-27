@@ -6,15 +6,14 @@ import java.util.UUID;
 
 public final class Setting {
   private final SharedPreferences sharedPreferences;
-
   private final SharedPreferences.Editor editor;
 
   public boolean getIsActive() {
-    return sharedPreferences.getBoolean("isActive", false);
+    return true;
   }
 
   public void setIsActive(boolean value) {
-    editor.putBoolean("isActive", value);
+    editor.putBoolean("isActive", true);
     editor.apply();
   }
 
@@ -28,11 +27,20 @@ public final class Setting {
   }
 
   public String getLocale() {
-    return sharedPreferences.getString("locale", "");
+    return sharedPreferences.getString("locale", "ms");
   }
 
   public void setLocale(String value) {
     editor.putString("locale", value);
+    editor.apply();
+  }
+
+  public String getTheme() {
+    return sharedPreferences.getString("appTheme", "cyber_sapphire");
+  }
+
+  public void setTheme(String value) {
+    editor.putString("appTheme", value);
     editor.apply();
   }
 

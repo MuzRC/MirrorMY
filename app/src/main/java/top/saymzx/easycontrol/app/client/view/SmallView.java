@@ -6,6 +6,7 @@ import android.graphics.PixelFormat;
 import android.os.Build;
 import android.text.InputType;
 import android.util.DisplayMetrics;
+import android.view.ContextThemeWrapper;
 import android.view.Gravity;
 import android.view.KeyEvent;
 import android.view.LayoutInflater;
@@ -36,8 +37,9 @@ public class SmallView extends ViewOutlineProvider {
   private boolean isShow = false;
   private boolean light = true;
 
-  // 悬浮窗
-  private final ModuleSmallViewBinding smallView = ModuleSmallViewBinding.inflate(LayoutInflater.from(AppData.applicationContext));
+  private final ModuleSmallViewBinding smallView = ModuleSmallViewBinding.inflate(
+    LayoutInflater.from(new ContextThemeWrapper(AppData.applicationContext, ViewTools.getThemeResId(AppData.setting.getTheme())))
+  );
   private final WindowManager.LayoutParams smallViewParams =
     new WindowManager.LayoutParams(
       WindowManager.LayoutParams.WRAP_CONTENT,
@@ -55,22 +57,18 @@ public class SmallView extends ViewOutlineProvider {
     clientController = Client.getClientController(uuid);
     if (device == null || clientController == null) return;
     smallViewParams.gravity = Gravity.START | Gravity.TOP;
-    // 设置默认导航栏状态
     setNavBarHide(device.showNavBarOnConnect);
-    // 设置监听控制
     setFloatVideoListener();
     setReSizeListener();
     setBarListener();
     setButtonListener();
     setKeyEvent();
-    // 设置圆角
     smallView.body.setOutlineProvider(this);
     smallView.body.setClipToOutline(true);
   }
 
   public void show() {
     if (device == null || clientController == null) return;
-    // 初始化
     smallView.barView.setVisibility(View.GONE);
     smallViewParams.x = device.smallX;
     smallViewParams.y = device.smallY;
@@ -81,9 +79,7 @@ public class SmallView extends ViewOutlineProvider {
       smallView.buttonApp.setVisibility(View.GONE);
       smallView.textureViewLayout.setPadding(0, PublicTools.dp2px(25f), 0, 0);
     }
-    // 自定义分辨率(2:1)
     if (!device.customResolutionOnConnect && device.changeResolutionOnRunning) clientController.handleAction("writeByteBuffer", ControlPacket.createChangeResolutionEvent(0.5f), 0);
-    // 显示
     AppData.windowManager.addView(smallView.getRoot(), smallViewParams);
     smallView.textureViewLayout.addView(clientController.getTextureView(), 0);
     ViewTools.viewAnim(smallView.getRoot(), true, 0, PublicTools.dp2px(40f), null);
@@ -100,7 +96,6 @@ public class SmallView extends ViewOutlineProvider {
     }
   }
 
-  // 设置焦点监听
   @SuppressLint("ClickableViewAccessibility")
   private void setFloatVideoListener() {
     smallView.getRoot().setOnTouchHandle(event -> {
@@ -119,7 +114,6 @@ public class SmallView extends ViewOutlineProvider {
     });
   }
 
-  // 设置上横条监听控制
   @SuppressLint("ClickableViewAccessibility")
   private void setBarListener() {
     AtomicBoolean isFilp = new AtomicBoolean(false);
@@ -142,14 +136,11 @@ public class SmallView extends ViewOutlineProvider {
           int y = (int) event.getRawY();
           int flipX = x - xx.get();
           int flipY = y - yy.get();
-          // 适配一些机器将点击视作小范围移动(小于4的圆内不做处理)
           if (!isFilp.get()) {
             if (flipX * flipX + flipY * flipY < 16) return true;
             isFilp.set(true);
           }
-          // 拖动限制，避免拖到状态栏
           if (y < statusBarHeight + 10) return true;
-          // 更新
           updateSite(paramsX.get() + flipX, paramsY.get() + flipY);
           break;
         }
@@ -161,7 +152,6 @@ public class SmallView extends ViewOutlineProvider {
     });
   }
 
-  // 设置按钮监听
   private void setButtonListener() {
     smallView.buttonBack.setOnClickListener(v -> clientController.handleAction("buttonBack", null, 0));
     smallView.buttonHome.setOnClickListener(v -> clientController.handleAction("buttonHome", null, 0));
@@ -193,7 +183,6 @@ public class SmallView extends ViewOutlineProvider {
     });
   }
 
-  // 导航栏隐藏
   private void setNavBarHide(boolean isShow) {
     smallView.navBar.setVisibility(isShow ? View.VISIBLE : View.GONE);
     smallView.buttonNavBar.setImageResource(isShow ? R.drawable.not_equal : R.drawable.equals);
@@ -207,7 +196,6 @@ public class SmallView extends ViewOutlineProvider {
     }));
   }
 
-  // 设置悬浮窗大小拖动按钮监听控制
   @SuppressLint("ClickableViewAccessibility")
   private void setReSizeListener() {
     smallView.reSize.setOnTouchListener((v, event) -> {
@@ -248,7 +236,6 @@ public class SmallView extends ViewOutlineProvider {
     return isShow;
   }
 
-  // 设置键盘监听
   private void setKeyEvent() {
     smallView.editText.setInputType(InputType.TYPE_NULL);
     smallView.editText.setOnKeyListener((v, keyCode, event) -> {
@@ -260,7 +247,6 @@ public class SmallView extends ViewOutlineProvider {
     });
   }
 
-  // 检查画面是否超出
   public void checkSizeAndSite() {
     if (!isShow) return;
     DisplayMetrics screenSize = PublicTools.getScreenSize();
@@ -271,7 +257,6 @@ public class SmallView extends ViewOutlineProvider {
     int height = textureViewLayoutParams.height;
     int startX = smallViewParams.x;
     int startY = smallViewParams.y;
-    // 检测到大小超出
     if (width > screenMaxWidth + 200 || height > screenMaxHeight + 200) {
       int maxLength = Math.min(screenMaxWidth, screenMaxHeight);
       if (width < height) device.smallLength = maxLength;
@@ -280,7 +265,6 @@ public class SmallView extends ViewOutlineProvider {
       updateSite(0, statusBarHeight);
       return;
     }
-    // 检测到位置超出过多
     int halfWidth = (int) (width * 0.5);
     if (startX < -1 * halfWidth) updateSite(-1 * halfWidth + 50, startY);
     if (startX > screenSize.widthPixels - halfWidth) updateSite(screenSize.widthPixels - halfWidth - 50, startY);
@@ -301,5 +285,4 @@ public class SmallView extends ViewOutlineProvider {
       statusBarHeight = AppData.applicationContext.getResources().getDimensionPixelSize(resourceId);
     }
   }
-
 }

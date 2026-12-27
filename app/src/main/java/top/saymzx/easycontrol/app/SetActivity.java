@@ -1,6 +1,7 @@
 package top.saymzx.easycontrol.app;
 
 import android.app.Activity;
+import android.app.AlertDialog;
 import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Toast;
@@ -15,37 +16,81 @@ public class SetActivity extends Activity {
 
   @Override
   public void onCreate(Bundle savedInstanceState) {
+    AppData.init(this);
+    ViewTools.applyTheme(this);
+    ViewTools.setLocale(this);
     super.onCreate(savedInstanceState);
     ViewTools.setStatusAndNavBar(this);
-    ViewTools.setLocale(this);
     activitySetBinding = ActivitySetBinding.inflate(this.getLayoutInflater());
     setContentView(activitySetBinding.getRoot());
-    // 设置页面
     drawUi();
     setButtonListener();
   }
 
-  // 设置默认值
   private void drawUi() {
-    // 其他
     activitySetBinding.setOther.addView(ViewTools.createTextCard(this, getString(R.string.set_other_ip), () -> startActivity(new Intent(this, IpActivity.class))).getRoot());
     activitySetBinding.setOther.addView(ViewTools.createTextCard(this, getString(R.string.set_other_custom_key), () -> startActivity(new Intent(this, AdbKeyActivity.class))).getRoot());
     activitySetBinding.setOther.addView(ViewTools.createTextCard(this, getString(R.string.set_other_reset_key), () -> {
       AppData.keyPair = PublicTools.reGenerateAdbKeyPair();
       Toast.makeText(this, getString(R.string.toast_success), Toast.LENGTH_SHORT).show();
     }).getRoot());
+
+    activitySetBinding.setOther.addView(ViewTools.createTextCard(this, getString(R.string.set_other_theme) + " (" + getCurrentThemeLabel() + ")", this::showThemeDialog).getRoot());
+
     activitySetBinding.setOther.addView(ViewTools.createTextCard(this, getString(R.string.set_other_locale), () -> {
-      AppData.setting.setLocale(AppData.setting.getLocale().equals("en") ? "zh" : "en");
+      String current = AppData.setting.getLocale();
+      AppData.setting.setLocale("en".equals(current) ? "ms" : "en");
       Toast.makeText(this, getString(R.string.toast_change_locale), Toast.LENGTH_SHORT).show();
+      recreate();
     }).getRoot());
-    // 关于
-    activitySetBinding.setAbout.addView(ViewTools.createTextCard(this, getString(R.string.set_about_active), () -> startActivity(new Intent(this, ActiveActivity.class))).getRoot());
-    activitySetBinding.setAbout.addView(ViewTools.createTextCard(this, getString(R.string.set_about_website), () -> PublicTools.startUrl(this, "https://gitee.com/mingzhixianweb/easycontrol")).getRoot());
-    activitySetBinding.setAbout.addView(ViewTools.createTextCard(this, getString(R.string.set_about_privacy), () -> PublicTools.startUrl(this, "https://gitee.com/mingzhixianweb/easycontrol/blob/master/PRIVACY.md")).getRoot());
-    activitySetBinding.setAbout.addView(ViewTools.createTextCard(this, getString(R.string.set_about_version) + BuildConfig.VERSION_NAME, () -> PublicTools.startUrl(this, "https://gitee.com/mingzhixianweb/easycontrol/releases/latest")).getRoot());
+
+    activitySetBinding.setAbout.addView(ViewTools.createTextCard(this, getString(R.string.set_about_website), () -> PublicTools.startUrl(this, "https://github.com/MuzRC/MirrorMY")).getRoot());
+    activitySetBinding.setAbout.addView(ViewTools.createTextCard(this, getString(R.string.set_about_privacy), null).getRoot());
+    activitySetBinding.setAbout.addView(ViewTools.createTextCard(this, getString(R.string.set_about_version) + BuildConfig.VERSION_NAME, () -> PublicTools.startUrl(this, "https://github.com/MuzRC/MirrorMY/releases/latest")).getRoot());
   }
 
-  // 设置按钮监听
+  private String getCurrentThemeLabel() {
+    switch (AppData.setting.getTheme()) {
+      case "black_gold":
+        return getString(R.string.theme_black_gold);
+      case "amoled":
+        return getString(R.string.theme_amoled);
+      case "light":
+        return getString(R.string.theme_light);
+      case "cyber_sapphire":
+      default:
+        return getString(R.string.theme_cyber_sapphire);
+    }
+  }
+
+  private void showThemeDialog() {
+    final String[] themeKeys = {"cyber_sapphire", "black_gold", "amoled", "light"};
+    final String[] themeLabels = {
+      getString(R.string.theme_cyber_sapphire),
+      getString(R.string.theme_black_gold),
+      getString(R.string.theme_amoled),
+      getString(R.string.theme_light)
+    };
+    int checked = 0;
+    String current = AppData.setting.getTheme();
+    for (int i = 0; i < themeKeys.length; i++) {
+      if (themeKeys[i].equals(current)) {
+        checked = i;
+        break;
+      }
+    }
+    new AlertDialog.Builder(this)
+      .setTitle(R.string.set_other_theme)
+      .setSingleChoiceItems(themeLabels, checked, (dialog, which) -> {
+        AppData.setting.setTheme(themeKeys[which]);
+        dialog.dismiss();
+        Toast.makeText(this, getString(R.string.toast_change_theme), Toast.LENGTH_SHORT).show();
+        recreate();
+      })
+      .setNegativeButton(android.R.string.cancel, null)
+      .show();
+  }
+
   private void setButtonListener() {
     activitySetBinding.backButton.setOnClickListener(v -> finish());
   }

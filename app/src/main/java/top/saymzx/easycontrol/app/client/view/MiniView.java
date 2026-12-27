@@ -3,6 +3,7 @@ package top.saymzx.easycontrol.app.client.view;
 import android.annotation.SuppressLint;
 import android.graphics.PixelFormat;
 import android.os.Build;
+import android.view.ContextThemeWrapper;
 import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.MotionEvent;
@@ -26,8 +27,9 @@ public class MiniView {
   private Thread timeoutListenerThread;
   private long lastTouchTIme = 0;
 
-  // 迷你悬浮窗
-  private final ModuleMiniViewBinding miniView = ModuleMiniViewBinding.inflate(LayoutInflater.from(AppData.applicationContext));
+  private final ModuleMiniViewBinding miniView = ModuleMiniViewBinding.inflate(
+    LayoutInflater.from(new ContextThemeWrapper(AppData.applicationContext, ViewTools.getThemeResId(AppData.setting.getTheme())))
+  );
   private final WindowManager.LayoutParams miniViewParams = new WindowManager.LayoutParams(
     WindowManager.LayoutParams.WRAP_CONTENT,
     WindowManager.LayoutParams.WRAP_CONTENT,
@@ -42,7 +44,6 @@ public class MiniView {
     if (device == null || clientController == null) return;
     miniViewParams.gravity = Gravity.START | Gravity.TOP;
     miniViewParams.x = 0;
-    // 设置监听控制
     setBarListener();
     setButtonListener();
   }
@@ -50,11 +51,9 @@ public class MiniView {
   public void show(ByteBuffer byteBuffer) {
     if (device == null || clientController == null) return;
     miniViewParams.y = device.miniY;
-    // 显示
     ViewTools.viewAnim(miniView.getRoot(), true, PublicTools.dp2px(-40f), 0, (isStart -> {
       if (isStart) AppData.windowManager.addView(miniView.getRoot(), miniViewParams);
     }));
-    // 超时检测
     if (device.miniTimeoutOnRunning && byteBuffer != null) {
       lastTouchTIme = System.currentTimeMillis();
       timeoutListenerThread = new Thread(() -> timeoutListener(new String(byteBuffer.array())));
@@ -71,7 +70,6 @@ public class MiniView {
     }
   }
 
-  // 超时监听
   private void timeoutListener(String timeoutAction) {
     try {
       long now;
@@ -79,7 +77,7 @@ public class MiniView {
         Thread.sleep(2);
         now = System.currentTimeMillis();
         if (now - lastTouchTIme > 5000) {
-          clientController.handleAction( timeoutAction, null, 0);
+          clientController.handleAction(timeoutAction, null, 0);
           return;
         }
       }
@@ -87,7 +85,6 @@ public class MiniView {
     }
   }
 
-  // 设置监听控制
   @SuppressLint("ClickableViewAccessibility")
   private void setBarListener() {
     AtomicInteger yy = new AtomicInteger();
@@ -113,10 +110,8 @@ public class MiniView {
     });
   }
 
-  // 设置按钮监听
   private void setButtonListener() {
-    miniView.buttonSmall.setOnClickListener(v -> clientController.handleAction( "changeToSmall", null, 0));
-    miniView.buttonFull.setOnClickListener(v -> clientController.handleAction( "changeToFull", null, 0));
+    miniView.buttonSmall.setOnClickListener(v -> clientController.handleAction("changeToSmall", null, 0));
+    miniView.buttonFull.setOnClickListener(v -> clientController.handleAction("changeToFull", null, 0));
   }
-
 }

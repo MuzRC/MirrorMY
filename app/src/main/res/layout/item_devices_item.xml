@@ -44,7 +44,7 @@
       android:includeFontPadding="false"
       android:maxLines="1"
       android:text="无线连接"
-      android:textColor="@color/onCardBackgroundSecond"
+      android:textColor="?attr/mmOnCardBackgroundSecond"
       android:textSize="@dimen/smallSmallFont"
       tools:ignore="HardcodedText" />
 
@@ -55,7 +55,7 @@
       android:includeFontPadding="false"
       android:maxLines="1"
       android:text="设备1"
-      android:textColor="@color/onCardBackground"
+      android:textColor="?attr/mmOnCardBackground"
       android:textSize="@dimen/middleFont"
       tools:ignore="HardcodedText" />
   </LinearLayout>

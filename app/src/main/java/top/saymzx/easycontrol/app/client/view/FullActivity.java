@@ -36,6 +36,9 @@ public class FullActivity extends Activity implements SensorEventListener {
 
   @Override
   protected void onCreate(Bundle savedInstanceState) {
+    AppData.init(this);
+    ViewTools.applyTheme(this);
+    ViewTools.setLocale(this);
     super.onCreate(savedInstanceState);
     ViewTools.setStatusAndNavBar(this);
     ViewTools.setFullScreen(this);
@@ -46,7 +49,7 @@ public class FullActivity extends Activity implements SensorEventListener {
     clientController = Client.getClientController(uuid);
     if (device == null || clientController == null) return;
     clientController.setFullView(this);
-    // 初始化
+
     activityFullBinding.barView.setVisibility(View.GONE);
     setNavBarHide(device.showNavBarOnConnect);
     autoRotate = AppData.setting.getAutoRotate();
@@ -56,13 +59,11 @@ public class FullActivity extends Activity implements SensorEventListener {
       activityFullBinding.buttonSwitch.setVisibility(View.GONE);
       activityFullBinding.buttonApp.setVisibility(View.GONE);
     }
-    // 按键监听
+
     setButtonListener();
     setKeyEvent();
-    // 更新textureView
     activityFullBinding.textureViewLayout.addView(clientController.getTextureView(), 0);
     activityFullBinding.textureViewLayout.post(this::updateMaxSize);
-    // 页面自动旋转
     AppData.sensorManager.registerListener(this, AppData.sensorManager.getDefaultSensor(Sensor.TYPE_ACCELEROMETER), SensorManager.SENSOR_DELAY_NORMAL);
   }
 
@@ -105,7 +106,6 @@ public class FullActivity extends Activity implements SensorEventListener {
     }
   }
 
-  // 设置按钮监听
   private void setButtonListener() {
     activityFullBinding.buttonBack.setOnClickListener(v -> clientController.handleAction("buttonBack", null, 0));
     activityFullBinding.buttonHome.setOnClickListener(v -> clientController.handleAction("buttonHome", null, 0));
@@ -143,12 +143,14 @@ public class FullActivity extends Activity implements SensorEventListener {
     });
   }
 
-  // 导航栏隐藏
   private void setNavBarHide(boolean isShow) {
     activityFullBinding.navBar.setVisibility(isShow ? View.VISIBLE : View.GONE);
     activityFullBinding.buttonNavBar.setImageResource(isShow ? R.drawable.not_equal : R.drawable.equals);
     activityFullBinding.textureViewLayout.post(this::updateMaxSize);
-    activityFullBinding.buttonMore.setImageTintList(ColorStateList.valueOf(getResources().getColor(isShow ? R.color.onCardBackground : R.color.onBlackBacnground)));
+    int tint = isShow
+      ? ViewTools.resolveThemeColor(this, R.attr.mmOnCardBackground, getResources().getColor(R.color.onCardBackground))
+      : getResources().getColor(R.color.onBlackBacnground);
+    activityFullBinding.buttonMore.setImageTintList(ColorStateList.valueOf(tint));
   }
 
   private void changeBarView() {
@@ -183,10 +185,8 @@ public class FullActivity extends Activity implements SensorEventListener {
 
   @Override
   public void onAccuracyChanged(Sensor sensor, int i) {
-
   }
 
-  // 设置键盘监听
   private void setKeyEvent() {
     activityFullBinding.editText.requestFocus();
     activityFullBinding.editText.setInputType(InputType.TYPE_NULL);

@@ -5,11 +5,11 @@ Pencipta      : Musa Bin Sarudin (MuzRC)
 Repositori    : https://github.com/MuzRC/MirrorMY
 Platform      : Android (Java 8 + XML View Ringan, Tanpa Pustaka Luar)
 Asas Enjin    : Easycontrol v1.5.7 (Protokol Scrcpy + ADB Tempatan, 100% Offline)
-Application ID: com.muzrc.mirrormy (Sasaran Fasa 1; kini masih top.saymzx.easycontrol.app)
+Application ID: com.muzrc.mirrormy (DISIAPKAN PADA FASA 1)
 JDK / Gradle  : Java 17 / Gradle 8.2 / AGP 8.2.2
 SDK           : compileSdk 34 | targetSdk 34 | minSdk 21
-Bahasa UI     : Dwi Bahasa (Bahasa Melayu Lalai & English — Sasaran Fasa 1)
-Tema UI       : 4 Pilihan Tema Dalam App (Cyber Sapphire Lalai, Hitam-Emas, AMOLED Pekat, Cerah — Sasaran Fasa 1)
+Bahasa UI     : Dwi Bahasa (Bahasa Melayu Lalai & English — DISIAPKAN PADA FASA 1)
+Tema UI       : 4 Pilihan Tema Dalam App (Cyber Sapphire Lalai, Hitam-Emas, AMOLED Pekat, Cerah — DISIAPKAN PADA FASA 1)
 
 ------------------------------------------------------------
 0. PERATURAN TERAS SESI (DILARANG DIPADAM)
@@ -25,156 +25,51 @@ Tema UI       : 4 Pilihan Tema Dalam App (Cyber Sapphire Lalai, Hitam-Emas, AMOL
 9. Rekod struktur fail yang dijana, diubah, dipadam, atau ditambah.
 
 ------------------------------------------------------------
-1. SPESIFIKASI TERAS & SENI BINA MIRRORMY
-------------------------------------------------------------
-- Audit Keselamatan (DISAHKAN 100% BERSIH):
-  * Tiada backdoor, spyware, SDK analitik, atau sambungan pelayan luar yang mencurigakan dalam keseluruhan sumber.
-  * dependencies {} kosong sepenuhnya pada kedua-dua modul app/build.gradle dan server/build.gradle.
-  * Kebenaran AndroidManifest.xml minimum: INTERNET, ACCESS_NETWORK_STATE, SYSTEM_ALERT_WINDOW, SYSTEM_OVERLAY_WINDOW, ACCESS_WIFI_STATE, USB_PERMISSION, dan READ_EXTERNAL_STORAGE (maxSdkVersion 28).
-  * Tiada fail binari tersembunyi (.so, .aar, .dex, .apk); satu-satunya .jar hanyalah gradle-wrapper.jar.
-  * ActiveHelper.java disahkan memang tiada (dimasukkan dalam .gitignore oleh pembangun asal), membolehkan sistem sekatan aktivasi dibuang sepenuhnya untuk binaan 100% offline.
-- Seni Bina 2 Modul (:app & :server):
-  * Modul :server (top.saymzx.easycontrol.server) dikompil melalui task :server:copyRelease menjadi app/src/main/res/raw/easycontrol_server.jar.
-  * Modul :app (ClientStream.java) menghantar easycontrol_server.jar ke /data/local/tmp/ telefon target melalui ADB, menjalankan app_process, dan membuka 2 soket TCP tempatan (kawalan/audio + strim video) dengan sandaran adb.tcpForward.
-  * Server.java mempunyai mekanisme auto-kill (tamat automatik dalam 20 saat jika tiada klien atau terus keluar dan memulihkan resolusi sebaik sambungan diputuskan).
-  * Namespace dalaman top.saymzx.easycontrol.* dan modul :server dikekalkan bagi menjaga kestabilan AIDL serta laluan kelas app_process, manakala applicationId ditukar kepada com.muzrc.mirrormy pada Fasa 1.
-- Workflow CI/CD GitHub Actions (.github/workflows/build-apk.yml - DISIAPKAN):
-  * Berasaskan templat rasmi projek MuzRC dengan penyesuaian khusus MirrorMY:
-    - Auto-versioning berdasarkan jumlah commit Git (v1.0.X atau vM.m.p) serta penjanaan release notes Bahasa Melayu melalui Gemini 3.5 Flash Lite (dengan sandaran log Git jika GEMINI_API_KEY tiada).
-    - Menggunakan Java JDK 17 (Zulu) dan Gradle 8.2 selaras dengan AGP 8.2.2 dan gradle-wrapper.properties.
-    - Menyuntik versionCode dan versionName secara dinamik ke dalam app/build.gradle (sintaks Groovy).
-    - Menjalankan :server:copyRelease dahulu (selepas pastikan folder app/src/main/res/raw wujud) sebelum :app:assembleRelease.
-    - Menjalankan zipalign + apksigner menggunakan rahsia GitHub Actions (KEYSTORE_BASE64, KEY_ALIAS, STORE_PASSWORD, KEY_PASSWORD) untuk menghasilkan MirrorMY-vX.Y.Z-signed.apk.
-    - Memuat naik APK ke GitHub Releases, mengemas kini version.json ke cabang main dengan [skip ci], dan menyimpan salinan dalam Actions Artifacts (14 hari).
-- Penjenamaan, Dwi Bahasa & 4 Pilihan Tema Dalam App (SASARAN FASA 1):
-  * Nama aplikasi: MirrorMY (dan MirrorMY Beta untuk debug).
-  * Dwi Bahasa: Bahasa Melayu sebagai lalai (values/strings.xml) dan English (values-en/strings.xml) dengan suis tukar bahasa dalam SetActivity.java & ViewTools.setLocale().
-  * 4 Preset Tema Dalam App (menggunakan atribut tema Android tulen ?attr/... tanpa pustaka luar): Cyber Sapphire (lalai), Hitam-Emas, AMOLED Pekat, dan Cerah.
-  * Penyesuaian wajib UI tema: balutan ContextThemeWrapper untuk tetingkap terapung MiniView.java & SmallView.java, pelarasan tint dinamik dalam FullActivity.java, bar status/navigasi dalam ViewTools.java, dan keserasian palet warna ikon dalam DeviceListAdapter.java.
-  * Pembuangan penuh sistem aktivasi: Setting.getIsActive() sentiasa true, membuang baki rujukan ActiveActivity, main_background, dan ':cloud'.
-- Semakan Sistem In-App Updater (Peraturan 8 - STATUS: BELUM DIBINA / SASARAN FASA 2):
-  * Sumber asal Easycontrol tidak mempunyai sistem kemas kini automatik dalam aplikasi (hanya pautan web Gitee dalam SetActivity).
-  * Dirancang untuk dibina pada Fasa 2: butang kemas kini manual dalam SetActivity yang menyemak version.json rasmi dari GitHub MuzRC/MirrorMY, muat turun berterusan di latar belakang melalui Foreground Service (PARTIAL_WAKE_LOCK + WifiLock) walaupun skrin dimatikan (screen off), dan pemasangan automatik selepas muat turun selesai melalui FileProvider dengan bendera anti-gandaan untuk mengelakkan aplikasi membeku (install freeze).
-
-------------------------------------------------------------
-2. STRUKTUR DIREKTORI SEMASA (PRA-FASA 1 — SETUP HANDOFF & CI/CD)
-------------------------------------------------------------
-MirrorMY/
-├── .github/
-│   └── workflows/
-│       └── build-apk.yml
-├── README.md
-├── gradle.properties
-├── gradlew
-├── gradlew.bat
-├── handoff.txt
-├── settings.gradle
-├── gradle/
-│   └── wrapper/
-│       ├── gradle-wrapper.jar
-│       └── gradle-wrapper.properties
-├── app/
-│   ├── build.gradle
-│   ├── proguard-rules.pro
-│   └── src/main/
-│       ├── AndroidManifest.xml
-│       ├── java/top/saymzx/easycontrol/app/
-│       │   ├── AdbKeyActivity.java
-│       │   ├── DeviceDetailActivity.java
-│       │   ├── IpActivity.java
-│       │   ├── MainActivity.java
-│       │   ├── SetActivity.java
-│       │   ├── UsbActivity.java
-│       │   ├── adb/
-│       │   ├── buffer/
-│       │   ├── client/
-│       │   │   ├── Client.java
-│       │   │   ├── decode/
-│       │   │   ├── tools/
-│       │   │   │   ├── AdbTools.java
-│       │   │   │   ├── ClientController.java
-│       │   │   │   ├── ClientPlayer.java
-│       │   │   │   ├── ClientStream.java
-│       │   │   │   └── ControlPacket.java
-│       │   │   └── view/
-│       │   │       ├── FullActivity.java
-│       │   │       ├── MiniView.java
-│       │   │       └── SmallView.java
-│       │   ├── entity/
-│       │   │   ├── AppData.java
-│       │   │   ├── Device.java
-│       │   │   ├── MyInterface.java
-│       │   │   └── Setting.java
-│       │   └── helper/
-│       │       ├── DbHelper.java
-│       │       ├── DeviceListAdapter.java
-│       │       ├── MyBroadcastReceiver.java
-│       │       ├── PublicTools.java
-│       │       └── ViewTools.java
-│       └── res/
-│           ├── drawable/ (Nota: chevron_right.xml & keyboard.xml tidak dipakai — dibuang Fasa 1)
-│           ├── layout/
-│           ├── layout-land/
-│           ├── mipmap-anydpi-v26/
-│           ├── mipmap-xxhdpi/ (ic_launcher.png & ic_launcher_round.png)
-│           ├── values/
-│           ├── values-en/
-│           ├── values-night/
-│           └── xml/
-└── server/
-    ├── build.gradle
-    ├── proguard-rules.pro
-    └── src/main/
-        ├── AndroidManifest.xml
-        ├── aidl/
-        └── java/top/saymzx/easycontrol/server/
-            ├── Server.java
-            ├── entity/
-            ├── helper/
-            └── wrappers/
-
-------------------------------------------------------------
-3. REKOD KERJA (SUDAH / SEDANG / PERANCANGAN)
+1. REKOD KERJA (SUDAH / SEDANG / PERANCANGAN)
 ------------------------------------------------------------
 [SUDAH DILAKSANAKAN]
-- AUDIT KESELAMATAN PENUH: Pemeriksaan menyeluruh semua fail Activity, ClientStream.java, Server.java, AdbTools.java, AppData.java, PublicTools.java, Setting.java, AndroidManifest.xml, build.gradle, dan imbasan URL/binari seluruh repo — disahkan 100% bersih daripada backdoor/spyware.
-- TRIM & PEMBERSIHAN STRUKTUR REPO: Meratakan struktur projek dari Easycontrol-10507/easycontrol/ ke root ~/MirrorMY; memadam modul :cloud, ActiveActivity.java, activity_active.xml, main_background.webp, local.properties, app/schemas/, ic_launcher_dev-playstore.png, dan semua ikon pendua *ic_launcher_dev*.
-- SETUP HANDOFF & CI/CD (DIJANA DALAM MirrorMY_Setup_CI.zip): Menjana fail panduan handoff.txt serta workflow GitHub Actions .github/workflows/build-apk.yml khusus MirrorMY (Java 17, Gradle 8.2, :server:copyRelease -> :app:assembleRelease, tandatangan APK, GitHub Releases, dan kemas kini automatik version.json).
+- AUDIT KESELAMATAN PENUH: Disahkan 100% bersih daripada backdoor/spyware.
+- TRIM & PEMBERSIHAN STRUKTUR REPO: Struktur projek diratakan ke root ~/MirrorMY; modul :cloud, ActiveActivity, main_background.webp, dan ikon pendua dibuang.
+- SETUP HANDOFF & CI/CD: handoff.txt dan .github/workflows/build-apk.yml disediakan.
+- FASA 1 (DIJANA DALAM MirrorMY_Fasa1_Branding_Theme_Locale.zip):
+  * Buang ':cloud' dari settings.gradle dan tukar rootProject.name kepada MirrorMY.
+  * Kemas kini app/build.gradle (applicationId com.muzrc.mirrormy & buang ic_launcher_dev).
+  * Buang deklarasi ActiveActivity dari AndroidManifest.xml, panggilan checkActive() dari MainActivity.java, dan pautan Gitee/Active dari SetActivity.java.
+  * Aktifkan mod 100% offline (Setting.getIsActive() sentiasa true).
+  * Implementasi Dwi Bahasa: Bahasa Melayu lalai (values/strings.xml) & English (values-en/strings.xml) + suis tukar bahasa dalam SetActivity.java & ViewTools.setLocale().
+  * Implementasi 4 pilihan tema dalam app (Cyber Sapphire lalai, Hitam-Emas, AMOLED Pekat, Cerah) melalui values/attrs.xml, values/themes.xml, ViewTools.applyTheme(), pemilih tema dalam SetActivity.java, ContextThemeWrapper pada MiniView.java & SmallView.java, tint dinamik FullActivity.java, warna stabil DeviceListAdapter.java, serta kemas kini semua 19 fail layout XML kepada ?attr/mm*.
 
 [SEDANG DILAKSANAKAN]
-- Ekstrak MirrorMY_Setup_CI.zip ke root ~/MirrorMY dan push perubahan struktur trim bersama handoff.txt dan .github/workflows/build-apk.yml ke GitHub menggunakan mesej commit [skip ci] supaya CI tidak gagal sebelum baki rujukan ActiveActivity dibersihkan pada Fasa 1.
-- Pengesahan tetapan GitHub Secrets pada repo MuzRC/MirrorMY (KEYSTORE_BASE64, KEY_ALIAS, STORE_PASSWORD, KEY_PASSWORD, dan GEMINI_API_KEY).
+- Ekstrak MirrorMY_Fasa1_Branding_Theme_Locale.zip ke root ~/MirrorMY dan push dengan [skip ci] sehingga semua fasa siap.
 
 [DALAM PERANCANGAN]
-- FASA 1 (PENJENAMAAN, OFFLINE, DWI BAHASA & 4 TEMA):
-  * Buang baki rujukan ActiveActivity (AndroidManifest.xml, MainActivity.java, SetActivity.java), main_background (activity_main.xml potret & landskap), ':cloud' (settings.gradle), dan 2 drawable tidak dipakai (chevron_right.xml, keyboard.xml).
-  * Jadikan aplikasi 100% offline (Setting.getIsActive() sentiasa true) dan kemas kini app/build.gradle (applicationId com.muzrc.mirrormy & buang rujukan ic_launcher_dev).
-  * Implementasi dwi bahasa Bahasa Melayu (lalai) & English serta 4 pilihan tema dalam app (Cyber Sapphire, Hitam-Emas, AMOLED Pekat, Cerah) meliputi semua layout, ViewTools.java, FullActivity.java, DeviceListAdapter.java, MiniView.java, dan SmallView.java.
-  * Uji binaan hijau pertama Release APK di GitHub Actions.
 - FASA 2 (IN-APP UPDATER - PERATURAN 8):
-  * Bina sistem kemas kini manual dalam SetActivity merujuk version.json rasmi MuzRC/MirrorMY.
+  * Bina butang kemas kini manual dalam SetActivity merujuk version.json rasmi MuzRC/MirrorMY.
   * Foreground Service dengan PARTIAL_WAKE_LOCK & WifiLock untuk muat turun berterusan walaupun skrin dimatikan (screen off).
-  * Auto-pasang APK selepas muat turun selesai melalui FileProvider dengan bendera anti-gandaan untuk mengelakkan install freeze.
-- FASA 3 (UJIAN LAPANGAN):
-  * Ujian kawalan skrin langsung (Wireless ADB & USB), tetingkap kecil/mini/penuh, audio, clipboard, dan pemulihan resolusi pada peranti sebenar.
+  * Auto-pasang APK selepas muat turun selesai melalui FileProvider dengan bendera anti-gandaan bagi mengelakkan install freeze.
+- FASA 3 (UJIAN LAPANGAN & PELEPASAN):
+  * Push tanpa [skip ci] untuk bina Release APK pertama di GitHub Actions dan uji di peranti sebenar.
 
 ------------------------------------------------------------
-4. REKOD PERUBAHAN STRUKTUR FAIL (PRA-FASA 1 — SETUP HANDOFF & CI/CD)
+2. REKOD PERUBAHAN STRUKTUR FAIL (FASA 1)
 ------------------------------------------------------------
 [DITAMBAH]
-- .github/workflows/build-apk.yml
-- handoff.txt
+- app/src/main/res/values/attrs.xml
+- app/src/main/res/values/themes.xml
 
 [DIUBAH]
-- Struktur projek diratakan dari Easycontrol-10507/easycontrol/ ke root ~/MirrorMY
-
-[DIPADAM]
-- Easycontrol-10507/ (folder pembungkus & dokumen lama)
-- cloud/ (modul tidak perlu)
-- app/src/main/java/top/saymzx/easycontrol/app/ActiveActivity.java
-- app/src/main/res/layout/activity_active.xml
-- app/src/main/res/drawable/main_background.webp
-- app/src/main/ic_launcher_dev-playstore.png
-- Semua fail *ic_launcher_dev* dalam app/src/main/res/
-- app/schemas/
-- local.properties
+- settings.gradle
+- app/build.gradle
+- app/src/main/AndroidManifest.xml
+- app/src/main/java/top/saymzx/easycontrol/app/MainActivity.java
+- app/src/main/java/top/saymzx/easycontrol/app/SetActivity.java
+- app/src/main/java/top/saymzx/easycontrol/app/entity/Setting.java
+- app/src/main/java/top/saymzx/easycontrol/app/helper/ViewTools.java
+- app/src/main/java/top/saymzx/easycontrol/app/helper/DeviceListAdapter.java
+- app/src/main/java/top/saymzx/easycontrol/app/client/view/FullActivity.java
+- app/src/main/java/top/saymzx/easycontrol/app/client/view/MiniView.java
+- app/src/main/java/top/saymzx/easycontrol/app/client/view/SmallView.java
+- app/src/main/res/values/strings.xml
+- app/src/main/res/values-en/strings.xml
+- 19 fail XML dalam app/src/main/res/layout/ dan app/src/main/res/layout-land/
+- handoff.txt

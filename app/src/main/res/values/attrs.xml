@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <attr name="mmBackground" format="color" />
+  <attr name="mmOnBackground" format="color" />
+  <attr name="mmOnBackgroundSecond" format="color" />
+  <attr name="mmCardBackground" format="color" />
+  <attr name="mmOnCardBackground" format="color" />
+  <attr name="mmOnCardBackgroundSecond" format="color" />
+  <attr name="mmButton" format="color" />
+  <attr name="mmOnButton" format="color" />
+  <attr name="mmAlert" format="color" />
+  <attr name="mmOnAlert" format="color" />
+  <attr name="mmClientBar" format="color" />
+  <attr name="mmIsLightTheme" format="boolean" />
+</resources>

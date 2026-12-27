@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <!-- 1. Cyber Sapphire (Lalai) -->
+  <style name="Theme.MirrorMY.CyberSapphire" parent="@android:style/Theme.DeviceDefault.NoActionBar">
+    <item name="mmBackground">#0B1220</item>
+    <item name="mmOnBackground">#E2ECFF</item>
+    <item name="mmOnBackgroundSecond">#8FA5CC</item>
+    <item name="mmCardBackground">#141F36</item>
+    <item name="mmOnCardBackground">#F0F6FF</item>
+    <item name="mmOnCardBackgroundSecond">#8EA4CB</item>
+    <item name="mmButton">#2563EB</item>
+    <item name="mmOnButton">#FFFFFF</item>
+    <item name="mmAlert">#EF4444</item>
+    <item name="mmOnAlert">#FFFFFF</item>
+    <item name="mmClientBar">#60A5FA</item>
+    <item name="mmIsLightTheme">false</item>
+  </style>
+
+  <!-- 2. Hitam-Emas -->
+  <style name="Theme.MirrorMY.BlackGold" parent="@android:style/Theme.DeviceDefault.NoActionBar">
+    <item name="mmBackground">#101010</item>
+    <item name="mmOnBackground">#F6E7C1</item>
+    <item name="mmOnBackgroundSecond">#B8A578</item>
+    <item name="mmCardBackground">#1C1A16</item>
+    <item name="mmOnCardBackground">#FFF6DF</item>
+    <item name="mmOnCardBackgroundSecond">#B09E73</item>
+    <item name="mmButton">#D4AF37</item>
+    <item name="mmOnButton">#111111</item>
+    <item name="mmAlert">#D9534F</item>
+    <item name="mmOnAlert">#FFFFFF</item>
+    <item name="mmClientBar">#D4AF37</item>
+    <item name="mmIsLightTheme">false</item>
+  </style>
+
+  <!-- 3. AMOLED Pekat -->
+  <style name="Theme.MirrorMY.Amoled" parent="@android:style/Theme.DeviceDefault.NoActionBar">
+    <item name="mmBackground">#000000</item>
+    <item name="mmOnBackground">#EEEEEE</item>
+    <item name="mmOnBackgroundSecond">#8E8E93</item>
+    <item name="mmCardBackground">#121212</item>
+    <item name="mmOnCardBackground">#FFFFFF</item>
+    <item name="mmOnCardBackgroundSecond">#9A9AA0</item>
+    <item name="mmButton">#00E5FF</item>
+    <item name="mmOnButton">#000000</item>
+    <item name="mmAlert">#FF453A</item>
+    <item name="mmOnAlert">#FFFFFF</item>
+    <item name="mmClientBar">#787880</item>
+    <item name="mmIsLightTheme">false</item>
+  </style>
+
+  <!-- 4. Cerah -->
+  <style name="Theme.MirrorMY.Light" parent="@android:style/Theme.DeviceDefault.Light.NoActionBar">
+    <item name="mmBackground">#F3F4F6</item>
+    <item name="mmOnBackground">#1F2937</item>
+    <item name="mmOnBackgroundSecond">#6B7280</item>
+    <item name="mmCardBackground">#FFFFFF</item>
+    <item name="mmOnCardBackground">#111827</item>
+    <item name="mmOnCardBackgroundSecond">#6B7280</item>
+    <item name="mmButton">#1D4ED8</item>
+    <item name="mmOnButton">#FFFFFF</item>
+    <item name="mmAlert">#CA5357</item>
+    <item name="mmOnAlert">#FFFFFF</item>
+    <item name="mmClientBar">#6B7280</item>
+    <item name="mmIsLightTheme">true</item>
+  </style>
+</resources>

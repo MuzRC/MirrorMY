@@ -32,8 +32,6 @@ public class DeviceListAdapter extends BaseAdapter {
   private Device sendFileDevice;
   private static final int[] colors = {R.color.color1, R.color.color2, R.color.color3, R.color.color4, R.color.color5, R.color.color6, R.color.color7, R.color.color8, R.color.color9};
   private static final int[] onColors = {R.color.onColor1, R.color.onColor2, R.color.onColor3, R.color.onColor4, R.color.onColor5, R.color.onColor6, R.color.onColor7, R.color.onColor8, R.color.onColor9};
-
-  // 生成随机数
   private final Random random = new Random();
 
   public DeviceListAdapter(Context c) {
@@ -63,19 +61,15 @@ public class DeviceListAdapter extends BaseAdapter {
       view = devicesItemBinding.getRoot();
       view.setTag(devicesItemBinding);
     }
-    // 获取设备
     Device device = AdbTools.devicesList.get(i);
     ItemDevicesItemBinding devicesItemBinding = (ItemDevicesItemBinding) view.getTag();
-    // 设置卡片值
-    int colorInt = random.nextInt(8);
+    int colorInt = Math.abs(device.name != null ? device.name.hashCode() : random.nextInt(9)) % colors.length;
     devicesItemBinding.deviceIconBackground.setBackgroundTintList(ColorStateList.valueOf(context.getResources().getColor(colors[colorInt])));
     devicesItemBinding.deviceIcon.setImageTintList(ColorStateList.valueOf(context.getResources().getColor(onColors[colorInt])));
     devicesItemBinding.deviceIcon.setImageResource(device.isNetworkDevice() ? R.drawable.wifi : R.drawable.link);
     devicesItemBinding.deviceType.setText(context.getString(device.isNetworkDevice() ? R.string.main_device_type_network : R.string.main_device_type_link));
     devicesItemBinding.deviceName.setText(device.name);
-    // 单击事件
     devicesItemBinding.getRoot().setOnClickListener(v -> Client.startDevice(device));
-    // 长按事件
     devicesItemBinding.getRoot().setOnLongClickListener(v -> {
       onLongClickCard(device);
       return true;
@@ -83,13 +77,10 @@ public class DeviceListAdapter extends BaseAdapter {
     return view;
   }
 
-  // 卡片长按事件
   private void onLongClickCard(Device device) {
     ItemSetDeviceBinding itemSetDeviceBinding = ItemSetDeviceBinding.inflate(LayoutInflater.from(context));
     Dialog dialog = ViewTools.createDialog(context, true, itemSetDeviceBinding.getRoot());
-    // 有线设备
     itemSetDeviceBinding.buttonStartWireless.setVisibility(device.isLinkDevice() ? View.VISIBLE : View.GONE);
-    // 设置监听
     itemSetDeviceBinding.buttonStartWireless.setOnClickListener(v -> {
       dialog.cancel();
       restartWireless(device);
@@ -171,5 +162,4 @@ public class DeviceListAdapter extends BaseAdapter {
     queryDevices();
     notifyDataSetChanged();
   }
-
 }
